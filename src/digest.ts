@@ -45,7 +45,7 @@ if (summarized) {
       .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
       .slice(0, STORIES_PER_TOPIC)
       .map(({ title, url, publishedAt, source }) => ({
-        title, summary: null, basis: null, caveat: null, publishedAt, sources: [{ name: source.name, url }],
+        title, summary: null, publishedAt, sources: [{ name: source.name, url }],
       }));
   }
 }

@@ -74,7 +74,7 @@ const fakeAsk = (...replies: unknown[]): Ask => async (_system, _input, schema) 
 
 test("คัด เทียบ เขียน และหยุดเมื่อคำตอบใช้ไม่ได้", async () => {
   const selection = { stories: [candidate(["decoder-1", "engadget-1"])] };
-  const writing = { stories: [{ id: "ai-1", title: "ไทย", summary: "สรุป", basis: "แถลงการณ์", caveat: null }] };
+  const writing = { stories: [{ id: "ai-1", title: "ไทย", summary: "สรุป" }] };
   const [story] = (await edit(articles, fakeAsk(selection, writing))).ai;
   assert.equal(story?.title, "ไทย");
   assert.deepEqual(story?.sources.map((s) => s.name), ["The Decoder", "Engadget"]);
@@ -85,11 +85,10 @@ test("คัด เทียบ เขียน และหยุดเมื�
 test("หน้าเว็บ escape ข้อความและใช้วันกับสีตามเวลาไทย", () => {
   const digest: Digest = {
     date: "2026-12-30", summarized: true,
-    stories: { ai: [{ title: "<script>", summary: '"&\nย่อหน้าสอง', basis: "B", caveat: "<b>", publishedAt: now.toISOString(), sources: [{ name: "S", url: "https://e.com/?a=1&b=2" }] }], dev: [], games: [], tech: [] },
+    stories: { ai: [{ title: "<script>", summary: "<b>", publishedAt: now.toISOString(), sources: [{ name: "S", url: "https://e.com/?a=1&b=2" }] }], dev: [], games: [], tech: [] },
   };
   const html = renderPage(digest);
   assert.ok(!html.includes("<script>") && !html.includes("<b>"));
-  assert.match(html, /<p>ย่อหน้าสอง<\/p>/);
   assert.match(html, /<h1>วันพุธ<\/h1>/);
   assert.match(html, /30 ธันวาคม 2569/);
   assert.match(html, /--day: #6ccb7f/);
