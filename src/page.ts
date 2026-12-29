@@ -12,9 +12,14 @@ const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
 
 function renderStory(story: Story): string {
   const published = format(new Date(story.publishedAt), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const links = story.sources.map((source) => `<a href="${escapeHtml(source.url)}">${escapeHtml(source.name)}</a>`).join(", ");
+  const paragraphs = (story.summary ?? "").split(/\n+/).filter(Boolean).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>\n`).join("");
   return `<article>
-<h3${story.summary === null ? ' lang="en"' : ""}><a href="${escapeHtml(story.url)}">${escapeHtml(story.title)}</a></h3>
-${story.summary === null ? "" : story.summary.split(/\n+/).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>\n`).join("")}<time datetime="${escapeHtml(story.publishedAt)}">${published} น.</time>
+<h3${story.summary === null ? ' lang="en"' : ""}>${escapeHtml(story.title)}</h3>
+${paragraphs}${story.caveat ? `<p class="caveat"><strong>ข้อควรระวัง</strong> ${escapeHtml(story.caveat)}</p>\n` : ""}<footer>
+${story.basis ? `<p>ที่มาของข้อมูล: ${escapeHtml(story.basis)}</p>\n` : ""}<p>${story.sources.length > 1 ? `รายงานโดย ${story.sources.length} สื่อ` : "พบในสื่อเดียว"}: ${links}</p>
+<time datetime="${escapeHtml(story.publishedAt)}">${published} น.</time>
+</footer>
 </article>`;
 }
 
@@ -27,8 +32,8 @@ export function renderPage(digest: Digest): string {
   const sections = TOPICS.map((topic) => {
     const stories = digest.stories[topic.id];
     return `<section aria-labelledby="${topic.id}">
-<header><h2 id="${topic.id}">${topic.name}</h2><p>จาก ${topic.source}</p></header>
-<div>${stories.length ? stories.map(renderStory).join("\n") : "<p>วันนี้ไม่มีข่าวใหม่ในหัวข้อนี้</p>"}</div>
+<h2 id="${topic.id}">${topic.name}</h2>
+<div>${stories.length ? stories.map(renderStory).join("\n") : "<p>วันนี้ไม่มีข่าวที่ผ่านเกณฑ์ในหัวข้อนี้</p>"}</div>
 </section>`;
   }).join("\n");
 
@@ -43,7 +48,7 @@ export function renderPage(digest: Digest): string {
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><circle cx=".5" cy=".5" r=".5" fill="${color}"/></svg>`)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;700&display=swap">
 <style>
 :root { color-scheme: light dark; --day: ${color}; --page: light-dark(#ffffff, #1d1b26); --ink: light-dark(#211d2e, #f0eef6); --soft: light-dark(#625d73, #aaa4bb); }
 * { box-sizing: border-box; margin: 0; }
@@ -55,19 +60,19 @@ h1, h2, h3 { font-family: Anuphan, sans-serif; text-wrap: balance; }
 main { max-width: 62.5rem; margin: auto; padding: 0 1.25rem 4rem; }
 .notice { margin-top: 2rem; }
 section { padding-top: 3rem; }
-section > header { margin-bottom: 1.25rem; }
-h2 { font-size: 1.75rem; line-height: 1.4; }
-section > header p, time { color: var(--soft); font-size: .9375rem; }
-article + article { margin-top: 2.25rem; }
+h2 { font-size: 1.75rem; line-height: 1.4; margin-bottom: 1.25rem; }
+article footer { margin-top: .75rem; color: var(--soft); font-size: .9375rem; }
+article footer p { margin-top: 0; }
+.caveat { background: color-mix(in srgb, var(--day) 22%, transparent); padding: .5rem .875rem; }
+article + article { margin-top: 2.75rem; }
 article p { max-width: 38rem; margin-top: .5rem; }
 h3 { max-width: 38rem; font-size: 1.25rem; font-weight: 600; line-height: 1.55; }
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--day); text-decoration-thickness: .15em; text-underline-offset: .28em; }
 a:hover { background: var(--day); color: #211d2e; }
 a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-time { display: block; margin-top: .375rem; }
 @media (min-width: 52rem) {
   section { display: grid; grid-template-columns: 16rem 1fr; gap: 3rem; padding-top: 4.5rem; }
-  section > header { position: sticky; top: 1.5rem; align-self: start; }
+  h2 { position: sticky; top: 1.5rem; align-self: start; }
 }
 </style>
 </head>

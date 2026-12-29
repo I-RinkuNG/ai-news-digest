@@ -4,82 +4,194 @@
   "stories": {
     "ai": [
       {
-        "title": "แฮ็กเกอร์ขโมยโค้ดของโมเดล Gemini 4 สองรุ่นจาก Google",
-        "summary": "ผู้บุกรุกใช้ช่องโหว่ที่เกี่ยวกับบัญชีของพนักงาน เจาะเข้าสภาพแวดล้อมทดสอบบน cloud ของ Google เมื่อวันที่ 24-25 ธันวาคม และคัดลอกโค้ดของ Gemini 4 Hydrogen กับ Gemini 4 Carbon ไปก่อนถูกตัดการเข้าถึง\nGoogle พูดถึงแค่โค้ด ไม่ได้บอกว่า model weights หลุดไปด้วยหรือไม่ บริษัทระบุว่าไม่พบร่องรอยการแก้ไขโมเดล คนในเกี่ยวข้อง หรือการเข้าถึงข้อมูลลูกค้าและข้อมูลฝึกโมเดล บริการยังทำงานตามปกติ และกำลังสอบสวนร่วมกับเจ้าหน้าที่",
-        "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/",
-        "publishedAt": "2026-12-29T17:35:23.000Z"
-      },
-      {
         "title": "Anthropic ขอโทษที่แอป Claude แอบเก็บข้อมูลเครื่องผู้ใช้",
-        "summary": "Anthropic ยอมรับว่าโมดูลทดสอบชื่อ Umber Finch เก็บข้อมูลเกินจำเป็นและไม่ได้แจ้งผู้ใช้ให้ชัดเจน หลังมีผู้ใช้ X ไปพบเอง ตอนนี้ปิดการทำงานให้ทุกคนแล้วและกำลังลบข้อมูลที่เก็บไป แอป iOS และ Android ก็มีการตรวจแบบเดียวกันและถูกปิดแล้วเช่นกัน\nโมดูลนี้ทำงานใน Claude Desktop ช่วง 15-27 ธันวาคม กระทบบัญชี Free, Pro, Max และ Ultra ไม่ถึง 10% โดยเก็บรหัสประจำเครื่อง สเปก การใช้ VPN และการตั้งค่าระบบ บริษัทบอกว่าทำเพื่อจับการสร้างบัญชีปลอมจำนวนมาก บัญชี Team, Enterprise, API และ Claude Code ใน terminal ไม่ได้รับผลกระทบ",
-        "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/",
-        "publishedAt": "2026-12-29T14:02:07.000Z"
+        "summary": "ผู้ใช้ X รายหนึ่งพบว่า Claude Desktop มีโมดูลชื่อ Umber Finch ที่เก็บข้อมูลระบุตัวเครื่องโดยไม่แจ้งผู้ใช้ Anthropic ยอมรับว่าทำเกินจำเป็น ปิดการทำงานแล้ว และบอกว่ากำลังลบข้อมูลที่เก็บไป แอป iOS และ Android ก็มีการตรวจคล้ายกันและถูกปิดด้วย\nบริษัทบอกว่าทดสอบช่วง 15-27 ธันวาคมเพื่อจับการสร้างบัญชีปลอมและขายต่อ กระทบไม่ถึง 10% ของบัญชี Free, Pro, Max และ Ultra ไม่รวม Team กับ Enterprise ข้อมูลที่เก็บมีรหัสเครื่อง สเปก และการใช้ VPN หรือ proxy แต่ไม่ได้อ่านแชต ผู้ใช้ควรอัปเดตแอปเป็นรุ่นล่าสุดเพื่อเอาโค้ดนี้ออก",
+        "basis": "คำชี้แจงของ Anthropic และผลตรวจโค้ดของผู้ใช้ X ชื่อ Wild Variable",
+        "caveat": "ผู้ตรวจพบว่าโมดูลเข้าถึงข้อมูลได้ถึง 136 รายการ รวมถึงนับการคลิกและพิมพ์ในแอป Anthropic ยอมรับว่าโค้ดเข้าถึงได้มากกว่าที่บอกว่าเก็บจริง ตัวเลขว่าเก็บอะไรและกระทบกี่บัญชีมาจากบริษัทฝ่ายเดียว",
+        "publishedAt": "2026-12-28T23:14:19.000Z",
+        "sources": [
+          {
+            "name": "The Decoder",
+            "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/"
+          },
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/"
+          },
+          {
+            "name": "Engadget",
+            "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
+          },
+          {
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152505"
+          }
+        ]
       },
       {
-        "title": "OpenAI หันมาเน้นรายได้มากกว่าจำนวนผู้ใช้ ก่อนเข้าตลาดหุ้นปี 2027",
-        "summary": "Greg Brockman ประธาน OpenAI แจ้งพนักงานว่าตัวชี้วัดสำคัญที่สุดจากนี้คือรายได้ และต้องใช้พลังประมวลผลให้คุ้มขึ้นเพื่อเอาไปทำเงิน Financial Times รายงานว่าบริษัทยังวางแผนเข้าตลาดหุ้นในครึ่งแรกของปี 2027\nแผนเพิ่มรายได้มีทั้งโมเดลเฉพาะทาง โฆษณา ชิปของตัวเอง และการขายผ่าน cloud ของ Microsoft, Amazon และ Google นักลงทุนบางส่วนยังกังวลเรื่องทิศทางและผู้บริหารที่ลาออกหลายคน รวมถึงมูลค่าที่ตั้งไว้ 1.25 ล้านล้านดอลลาร์",
-        "url": "https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/",
-        "publishedAt": "2026-12-29T11:00:10.000Z"
+        "title": "แฮ็กเกอร์ขโมยโค้ดของโมเดล Gemini 4 สองรุ่นจาก Google",
+        "summary": "Google เปิดเผยว่ามีผู้บุกรุกใช้ช่องโหว่ที่เกี่ยวกับบัญชีพนักงาน เจาะเข้าระบบทดสอบเมื่อวันที่ 24-25 ธันวาคม และคัดลอกโค้ดของ Gemini 4 Hydrogen กับ Gemini 4 Carbon ไปก่อนถูกตัดการเข้าถึง\nบริษัทบอกว่าไม่พบการแก้ไขโมเดล คนในเกี่ยวข้อง หรือการเข้าถึงข้อมูลลูกค้าและข้อมูลฝึกโมเดล บริการยังทำงานตามปกติ และกำลังสอบสวนร่วมกับเจ้าหน้าที่",
+        "basis": "ประกาศของ Google ทั้งสองสื่ออ้างต้นทางเดียวกัน",
+        "caveat": "Google ไม่ได้บอกว่า \"โค้ด\" รวม model weights ด้วยหรือไม่ ทั้งสองสื่อตั้งข้อสังเกตตรงกัน ถ้ารวมด้วย คนร้ายอาจนำโมเดลไปรันเองได้",
+        "publishedAt": "2026-12-29T17:13:18.000Z",
+        "sources": [
+          {
+            "name": "The Decoder",
+            "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/"
+          },
+          {
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152509"
+          }
+        ]
+      },
+      {
+        "title": "OpenAI เน้นรายได้มากกว่าจำนวนผู้ใช้ ขณะที่นักลงทุนกังวลเรื่องแผนเข้าตลาดหุ้น",
+        "summary": "Greg Brockman ประธาน OpenAI แจ้งพนักงานว่าตัวชี้วัดสำคัญที่สุดจากนี้คือรายได้ และต้องใช้พลังประมวลผลให้คุ้มขึ้น บริษัทตั้งเป้าเข้าตลาดหุ้นในครึ่งแรกของปี 2027\nนักลงทุนบางส่วนมองว่ารายได้ยังไม่สมกับมูลค่า 1.25 ล้านล้านดอลลาร์ มีรายงานว่ารายได้ต่อปีทรงตัวที่ราว 50,000 ล้านดอลลาร์ในเดือนพฤศจิกายน ขณะที่ไตรมาสล่าสุดใช้จ่าย 13,500 ล้านดอลลาร์ แผนเพิ่มรายได้มีทั้งโมเดลเฉพาะทาง โฆษณา และชิปของตัวเอง",
+        "basis": "Financial Times อ้างบันทึกภายในและแหล่งข่าวไม่เปิดเผยชื่อ ทั้งสองสื่ออ้างต้นทางเดียวกัน",
+        "caveat": "ตัวเลขการเงินเป็นรายงานจากสื่อ ไม่ใช่งบที่ OpenAI เปิดเผยเอง และรายได้ต่อปีคิดจากการนำยอดเดือนล่าสุดคูณ 12",
+        "publishedAt": "2026-12-29T03:32:20.000Z",
+        "sources": [
+          {
+            "name": "The Decoder",
+            "url": "https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/"
+          },
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/28/stalled-growth-and-soaring-costs-reportedly-threaten-openais-1t-ipo-plan/"
+          }
+        ]
       }
     ],
     "dev": [
       {
+        "title": "Ansible Galaxy ถูกแฮก Red Hat ปิดระบบชั่วคราว",
+        "summary": "Ansible Galaxy ซึ่งเป็นคลังทางการสำหรับแชร์ workflow ของ Ansible ถูกเจาะผ่านช่องโหว่ zero-day บริษัท Lava Labs ที่พบเหตุเชื่อว่าการโจมตีเริ่มตั้งแต่วันที่ 7 ธันวาคม Red Hat ปิดบริการ เปลี่ยนรหัสของผู้ใช้ และตัด session ทั้งหมดแล้ว\nความเสี่ยงหลักคือคนร้ายอาจฝังโค้ดอันตรายใน collection ซึ่งบางองค์กรดาวน์โหลดเข้าระบบจริงโดยอัตโนมัติ ถ้าใช้ Ansible ควรตรวจ SHA-256 checksum ของ collection ที่ดึงมาหลังวันที่ 7 ธันวาคม",
+        "basis": "การเปิดเผยของ Lava Labs และการตอบสนองของ Red Hat",
+        "caveat": "ยังไม่ยืนยันว่ามี collection ใดถูกแก้ไขจริง และยังไม่เปิดเผยรายละเอียดช่องโหว่ Lava ขายซอฟต์แวร์ความปลอดภัยและออกเครื่องมือตรวจของตัวเองพร้อมข่าวนี้",
+        "publishedAt": "2026-12-29T01:19:53.000Z",
+        "sources": [
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/28/hackers-breach-ansible-galaxy-automation-workflow-registry/"
+          }
+        ]
+      },
+      {
+        "title": "Codex Cloud ดูตัวอย่างแอป iPhone และ iPad สดในเบราว์เซอร์ได้แล้ว",
+        "summary": "OpenAI เพิ่มการแสดงตัวอย่างแอป iOS แบบกดเล่นได้ใน Codex Cloud ผู้ใช้บอกว่าอยากได้แอปแบบไหน ลองเล่นข้างแชต แล้วสั่งแก้ต่อได้ทันที ใช้ได้ทั้งบนคอมพิวเตอร์และ iPhone โดยไม่ต้องเปิด Xcode\nเปิดให้ผู้ใช้ ChatGPT Plus, Pro และ Business ที่ใช้ Codex Cloud ได้ ตัวอย่างรองรับ SwiftUI แค่บางส่วน และยังต้องใช้ Mac กับ Xcode ตอน build, sign และติดตั้งแอปจริง ส่วน Android ยังไม่รองรับ",
+        "basis": "ประกาศและเอกสารของ OpenAI",
+        "caveat": null,
+        "publishedAt": "2026-12-29T04:10:16.000Z",
+        "sources": [
+          {
+            "name": "The Decoder",
+            "url": "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/"
+          },
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/"
+          }
+        ]
+      },
+      {
         "title": "Lightpanda 1.0 ออกแล้ว headless browser เขียนด้วย Zig สำหรับ AI agent",
-        "summary": "Lightpanda ออกรุ่น 1.0 หลังอยู่ในช่วง beta สองปี เป็น browser แบบไม่มีหน้าจอที่เขียนใหม่ทั้งหมดด้วย Zig เพื่อใช้แทน headless Chrome ในงาน AI agent, scraping และ automation ต่อกับ Puppeteer, Playwright และ Selenium ได้\nผลทดสอบของผู้พัฒนาเองบอกว่า crawl 933 หน้าใช้ 4.81 วินาทีกับ RAM 123 MB เทียบกับ Chrome ที่ใช้ 46.70 วินาทีกับ 2 GB แต่ยังไม่ใช่ผลทดสอบอิสระ และการรองรับเว็บยังไม่ครบ ใน Selenium ผ่าน 43 จาก 66 ข้อ ขณะที่ Chrome ผ่าน 65 จึงควรลองกับงานจริงก่อนย้าย ตัวโค้ดเปิดภายใต้ AGPL-3.0",
-        "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-        "publishedAt": "2026-12-29T06:03:00.000Z"
-      },
-      {
-        "title": "Grab ออกแบบบริการข้อมูลร้านค้าใหม่ กัน cache ล่มแล้วลาม",
-        "summary": "เดิมเมื่อ Redis มีปัญหา คำขออ่านทั้งหมดจะไหลไปที่ฐานข้อมูล แล้วการ retry ยิ่งซ้ำเติมจนระบบอื่นล่มตาม Grab จึงแบ่งคำขอเป็นสามระดับ คือ P0 สำหรับงานที่ผู้ใช้รออยู่ P1 สำหรับงานทั่วไป และ P2 สำหรับงานเบื้องหลังที่รอได้\nระบบใหม่จำกัดจำนวนคำขอที่ลงฐานข้อมูลด้วย token budget ตัด P2 ทิ้งก่อนเมื่อ cache มีปัญหา และแยก connection pool กับ circuit breaker ตามระดับ ทีมงานยังลดทราฟฟิกของแต่ละ client ได้โดยไม่ต้อง deploy ใหม่ ในการทดสอบ ฐานข้อมูลใช้ CPU เฉลี่ยน้อยลงเมื่อโหลดสูง",
-        "url": "https://www.infoq.com/news/2026/12/grab-merchant-data-resilience/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-        "publishedAt": "2026-12-28T14:08:00.000Z"
-      },
-      {
-        "title": "Uber ทดสอบ failover บนระบบจริงอัตโนมัติ เดือนละราว 2,000 ครั้ง",
-        "summary": "Uber สร้างระบบชื่อ Muttloader ที่ย้ายทราฟฟิกจริงไปรวมบนเครื่องจำนวนน้อยลง เพื่อดูว่าบริการยังไหวไหมถ้าต้องรับโหลดแทนภูมิภาคที่ล่ม และหยุดเองเมื่อพบว่าบริการเริ่มแย่ลง\nที่มาคือเหตุการณ์ปี 2020 ที่การย้ายทราฟฟิกหนีฐานข้อมูลล่มทำให้อีกภูมิภาคล่มตาม และออเดอร์ Uber Eats ราวครึ่งหนึ่งไม่มีคนส่งอยู่หลายชั่วโมง ปัจจุบันระบบนี้ครอบคลุมเกือบ 500 บริการ และช่วงปลายปี 2025 พบบริการสำคัญ 39 ตัวที่จะรับโหลดช่วงเทศกาลไม่ไหว ทีมจึงแก้ได้ทัน",
-        "url": "https://www.infoq.com/news/2026/12/uber-failover-testing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-        "publishedAt": "2026-12-28T12:00:00.000Z"
+        "summary": "Lightpanda ออกรุ่น 1.0 หลังอยู่ในช่วง beta สองปี เป็น browser แบบไม่มีหน้าจอที่เขียนใหม่ทั้งหมดด้วย Zig เพื่อใช้แทน headless Chrome ในงาน AI agent, scraping และ automation ต่อกับ Puppeteer, Playwright และ Selenium ได้\nผู้พัฒนาบอกว่า crawl 933 หน้าใช้ 4.81 วินาทีกับ RAM 123 MB เทียบกับ Chrome ที่ใช้ 46.70 วินาทีกับ 2 GB รุ่นนี้เปิด CORS เป็นค่าเริ่มต้น สคริปต์เดิมที่ fetch ข้ามโดเมนจึงอาจต้องแก้ โค้ดเปิดภายใต้ AGPL-3.0",
+        "basis": "ข้อมูลและผลทดสอบของ Lightpanda เอง",
+        "caveat": "ตัวเลขความเร็วไม่ใช่ผลทดสอบอิสระ และการรองรับเว็บยังไม่ครบ ใน Selenium ผ่าน 43 จาก 66 ข้อ ขณะที่ Chrome ผ่าน 65",
+        "publishedAt": "2026-12-29T06:03:00.000Z",
+        "sources": [
+          {
+            "name": "InfoQ",
+            "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+          }
+        ]
       }
     ],
     "games": [
       {
+        "title": "Brotato ปิดรับ mod ใหม่บน Steam Workshop เพราะมีมัลแวร์",
+        "summary": "ทีมพัฒนา Brotato แจ้งว่ามีคนอัปโหลด mod ที่เป็นมัลแวร์และไฟล์ .dll ที่ติดต่อเซิร์ฟเวอร์ภายนอกเพิ่มขึ้นทุกวัน จน Valve ระงับการเพิ่ม mod ใหม่ชั่วคราวหลังได้รับรายงานหลายครั้ง\nWorkshop จะกลับมา แต่ต่อไปทีมงานจะตรวจและอนุมัติ mod เองก่อนเผยแพร่ ทีมงานมองว่า AI ทำให้สร้าง mod อันตรายได้ง่ายขึ้น",
+        "basis": "ประกาศของทีมพัฒนา Brotato",
+        "caveat": "ข่าวไม่ได้บอกว่ามีผู้เล่นติดมัลแวร์กี่คน หรือ mod ไหนเป็นอันตราย",
+        "publishedAt": "2026-12-29T09:34:52.000Z",
+        "sources": [
+          {
+            "name": "GamingOnLinux",
+            "url": "https://www.gamingonlinux.com/2026/12/brotato-workshop-gets-disabled-due-to-the-rise-of-malicious-mods/"
+          }
+        ]
+      },
+      {
+        "title": "แผ่นเกม PS3 รุ่นเก่าจำนวนหนึ่งเริ่มเล่นบนเครื่องแท้ไม่ได้",
+        "summary": "นักสะสม Simon Kostin พบว่าแผ่น PS3 บางส่วนขึ้นรหัสผิดพลาด 80010514 ส่วนใหญ่เป็นแผ่นที่ผลิตก่อนปี 2010 ทั้งที่แผ่นเดียวกันยังเล่นได้บนเครื่องที่ jailbreak อาการนี้มีคนเจอมากขึ้นตั้งแต่ปี 2023\nเขาสันนิษฐานว่าส่วนที่เก็บกุญแจเข้ารหัสบนแผ่นเสื่อมจากข้อบกพร่องในการผลิต เพราะเครื่องจะไม่อ่านแผ่นถ้ากุญแจหายไปแม้แต่ byte เดียว เขากับนักสะสมคนอื่นทำตารางรวมเกมที่ได้รับผลกระทบไว้แล้ว",
+        "basis": "การทดสอบของนักสะสมกับแผ่นของตัวเอง 234 เกม",
+        "caveat": "สาเหตุยังเป็นแค่ข้อสันนิษฐาน และในข่าวไม่มีคำยืนยันจาก Sony",
+        "publishedAt": "2026-12-29T16:45:00.000Z",
+        "sources": [
+          {
+            "name": "Tom's Hardware",
+            "url": "https://www.tomshardware.com/video-games/retro-gaming/mysterious-ps3-disc-error-prevents-pre-2010-games-from-running-on-original-consoles-collectors-blame-a-latent-flaw-in-black-label-pressings-that-damages-discs-encryption-keys"
+          }
+        ]
+      },
+      {
         "title": "ผู้สร้าง Tabletop Simulator ยืนยันไม่ใช้ภาพจาก AI แต่ใช้ AI ช่วยเขียนโค้ด",
-        "summary": "Berserk Games ออกแถลงการณ์หลังผู้เล่นสงสัยว่าอัปเดต 2.0 ใช้ภาพจาก AI โดยยืนยันว่าโลโก้ ภาพ โมเดล และทุกอย่างที่ผู้เล่นเห็นไม่ได้สร้างด้วย generative AI แต่ยอมรับว่าใช้ AI ช่วยเขียนโค้ด ทำเทสต์ และหาบั๊ก\nทีมงานบอกว่า AI ช่วยมากตอนเขียนระบบเก่าใหม่ เพราะ Unity กำลังเลิกรองรับบางส่วน และไม่ได้แจ้งบนหน้า Steam เพราะ Valve ให้แจ้งเฉพาะสิ่งที่ผู้เล่นเห็น ผู้เล่นหลายคนยังไม่พอใจวิธีสื่อสาร ทีมงานยังขอโทษที่อัปเดต 2.0 ทำให้เกมที่เล่นค้างไว้และ mod เดิมพังด้วย",
-        "url": "https://www.pcgamer.com/gaming-industry/game-development/tabletop-simulator-dev-uses-ai-assisted-programming-but-denies-use-of-ai-generated-art-following-community-suspicions/",
-        "publishedAt": "2026-12-28T22:42:48.000Z"
-      },
-      {
-        "title": "PC Gamer ยกให้ Steam Frame เป็นแว่น VR ที่ดีที่สุดของปี 2026",
-        "summary": "Steam Frame ของ Valve ได้รางวัลเพราะหยิบมาเล่นได้ทันที เป็นแว่นไร้สายน้ำหนักเบา ไม่ต้องตั้งเสาจับตำแหน่งแบบ Valve Index และจับการเคลื่อนไหวได้แม่นแม้ในที่มืด\nจอละเอียด 2160 x 2160 มีรุ่น 256 GB กับ 1 TB และใช้การติดตามดวงตาช่วยลดภาระการสตรีมภาพ ผู้รีวิวบอกว่าภาพยังสู้รุ่นแพงอย่าง Pimax Dream Air ราคา 2,300 ดอลลาร์ไม่ได้ แต่เป็นตัวที่หยิบมาใช้บ่อยที่สุดเพราะสมดุลกว่า",
-        "url": "https://www.pcgamer.com/hardware/vr-hardware/pc-gamer-hardware-awards-the-best-vr-headset-of-2026-is-the-steam-frame/",
-        "publishedAt": "2026-12-29T14:00:00.000Z"
-      },
-      {
-        "title": "ปี 2026 เป็นปีทองของเกมคลาสสิกบน PC",
-        "summary": "PC Gamer รวมเกมเก่าที่กลับมาในปีนี้ Pillars of Eternity ทั้งสองภาครองรับจอยแล้ว และภาคแรกได้โหมด turn-based เพิ่ม ส่วน Thief: The Dark Project ฉบับ remaster โดย Nightdive ได้รางวัลจาก PC Gamer พร้อมแคมเปญใหม่ที่ได้รับคำชม\nEA นำเกมเก่า 25 เกมลง Steam รวมถึง Theme Hospital และซีรีส์ Ultima โดยเจ็ดเกมเป็นฉบับปรับปรุงใหม่ เช่น Road Rash และ Wing Commander ส่วน Metal Gear Solid 4 ก็ออกจาก PS3 ได้เสียทีหลังผ่านไป 18 ปี",
-        "url": "https://www.pcgamer.com/games/2026-was-an-all-timer-year-for-classic-games-including-some-that-seemed-totally-dead/",
-        "publishedAt": "2026-12-29T15:00:00.000Z"
+        "summary": "Berserk Games ชี้แจงหลังผู้เล่นสงสัยว่าอัปเดต 2.0 ใช้ภาพจาก AI โดยยืนยันว่าโลโก้ ภาพ และโมเดลที่ผู้เล่นเห็นไม่ได้สร้างด้วย generative AI แต่ยอมรับว่าใช้ AI ช่วยเขียนโค้ด ทำเทสต์ และหาบั๊ก\nทีมงานไม่ได้แจ้งเรื่องนี้บนหน้า Steam เพราะ Valve ให้แจ้งเฉพาะเนื้อหาที่ผู้เล่นเห็น และขอโทษที่อัปเดต 2.0 ทำให้เกมที่เล่นค้างไว้กับ mod เดิมพัง",
+        "basis": "แถลงการณ์ของ Berserk Games",
+        "caveat": "มีผู้ใช้ X อ้างภาพหน้าจอว่าทีมเคยใช้ AI ลองสไตล์โลโก้ ทีมงานบอกว่าภาพหลุดบางภาพไม่จริง แต่ยอมรับว่ามีการลองสไตล์เพื่อสื่อสารไอเดีย และโลโก้จริงทำโดยคน",
+        "publishedAt": "2026-12-28T22:42:48.000Z",
+        "sources": [
+          {
+            "name": "PC Gamer",
+            "url": "https://www.pcgamer.com/gaming-industry/game-development/tabletop-simulator-dev-uses-ai-assisted-programming-but-denies-use-of-ai-generated-art-following-community-suspicions/"
+          }
+        ]
       }
     ],
     "tech": [
       {
+        "title": "สิงคโปร์ตั้งข้อหา Megaspeed กรณีส่งต่อเซิร์ฟเวอร์ชิป Nvidia 576 เครื่อง",
+        "summary": "ทางการสิงคโปร์ตั้งสองข้อหากับ Megaspeed ตามกฎหมายฟอกเงิน กรณีโอนเซิร์ฟเวอร์ที่ใช้ชิป Nvidia 576 เครื่องให้บริษัท Superphi โดยบริษัท Aperia ถูกตั้งข้อหาด้วย เซิร์ฟเวอร์เป็นของ Dell 512 เครื่องและ Asus 64 เครื่อง ใช้ชิป H800\nจนถึงตอนนี้มีผู้ถูกตั้งข้อหาแล้ว 5 คนกับ 7 บริษัท และยังสอบสวนต่อ Megaspeed มีบริษัทลูกในหลายประเทศรวมถึงไทย คดีนี้อยู่ในช่วงที่สหรัฐพยายามกันชิประดับสูงไม่ให้ลักลอบเข้าจีน",
+        "basis": "ตำรวจและอัยการสิงคโปร์",
+        "caveat": "เป็นข้อกล่าวหา ศาลยังไม่ตัดสิน และสองสื่อให้มูลค่าต่างกันเล็กน้อย คือราว 160 ล้านกับ 161.84 ล้านดอลลาร์",
+        "publishedAt": "2026-12-28T23:30:45.000Z",
+        "sources": [
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/"
+          },
+          {
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152506"
+          }
+        ]
+      },
+      {
+        "title": "ซีอีโอบริษัท AI ห้าแห่งจะให้การต่อสภาสหรัฐเรื่องความปลอดภัยของ AI",
+        "summary": "Elon Musk, Mark Zuckerberg, Sam Altman, Dario Amodei และ Sundar Pichai จะให้การต่อคณะกรรมาธิการพลังงานและพาณิชย์ของสภาผู้แทนราษฎรสหรัฐในวันที่ 9 กุมภาพันธ์\nFrank Pallone ว่าที่ประธานคณะกรรมาธิการบอกว่าต้องการออกกฎควบคุม AI ที่บังคับใช้ได้จริง การไต่สวนนี้จะเป็นหนึ่งในครั้งใหญ่ชุดแรกหลังพรรค Democrat คุมทั้งสองสภาในเดือนหน้า",
+        "basis": "แถลงการณ์ของ Frank Pallone",
+        "caveat": null,
+        "publishedAt": "2026-12-29T18:23:59.000Z",
+        "sources": [
+          {
+            "name": "Engadget",
+            "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/"
+          }
+        ]
+      },
+      {
         "title": "เว็บวารสารวิทยาศาสตร์ Springer Nature ล่มห้าวันจากเหตุด้านไซเบอร์",
-        "summary": "งานวิจัยในเครือ Springer Nature ทั้ง Nature, Springer และ BioMed Central เข้าไม่ได้ตั้งแต่วันที่ 24 ธันวาคม และยังไม่มีกำหนดว่าจะกลับมาเมื่อไร เฉพาะ Nature กับ BioMed Central ก็มีวารสารราว 500 ฉบับแล้ว\nหน้าเว็บขึ้นข้อความ 503 Service Unavailable เพราะ CDN ติดต่อเซิร์ฟเวอร์ต้นทางไม่ได้ บริษัทบอกว่าปิดบางระบบเองเพื่อความปลอดภัย ระหว่างตรวจสอบขอบเขตของเหตุการณ์ร่วมกับผู้เชี่ยวชาญภายนอก",
-        "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/",
-        "publishedAt": "2026-12-28T15:13:05.000Z"
-      },
-      {
-        "title": "สหรัฐใช้ไฟเพิ่ม 3% แต่ไฟจากถ่านหินลดลงกว่า 6%",
-        "summary": "รายงานของ EIA ที่มีข้อมูลถึงเดือนตุลาคม 2026 ระบุว่าถ่านหินเหลือแค่ 15% ของการผลิตไฟฟ้าในสหรัฐ แม้รัฐบาล Trump สัญญาว่าจะฟื้นถ่านหินและความต้องการไฟเพิ่มขึ้นมาก\nเมื่อเทียบกับช่วงเดียวกันของปีก่อน สัดส่วนถ่านหินลดลง 1.5 จุด ส่วนพลังงานแสงอาทิตย์เพิ่มขึ้นกว่า 1 จุด ก๊าซธรรมชาติ นิวเคลียร์ น้ำ และลมแทบไม่เปลี่ยน",
-        "url": "https://arstechnica.com/science/2026/12/trumps-attempts-to-prop-up-coal-arent-working/",
-        "publishedAt": "2026-12-28T21:06:04.000Z"
-      },
-      {
-        "title": "นักวิทยาศาสตร์ทำให้เซลล์ปลานีออนปล่อยแสงเลเซอร์ได้",
-        "summary": "ทีมวิจัยที่เคยทำให้ขนนกยูงปล่อยแสงเลเซอร์ได้เมื่อปีที่แล้ว ทำซ้ำได้อีกครั้งกับเซลล์ของปลานีออน ปลาตู้สีสด ผลงานตีพิมพ์ในวารสาร APL Photonics\nสีเหลือบในธรรมชาติอย่างขนนกยูงหรือปีกผีเสื้อไม่ได้มาจากเม็ดสี แต่มาจากโครงสร้างขนาดเล็กที่เรียงตัวเป็นระเบียบ ข้อมูลที่อ่านได้จาก Ars Technica มีแค่ช่วงต้นของบทความ จึงยังไม่มีรายละเอียดวิธีทดลองกับปลา",
-        "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
-        "publishedAt": "2026-12-28T19:35:02.000Z"
+        "summary": "งานวิจัยในเครือ Springer Nature ทั้ง Nature, Springer และ BioMed Central เข้าไม่ได้ตั้งแต่วันที่ 24 ธันวาคม และยังไม่มีกำหนดว่าจะกลับมาเมื่อไร\nบริษัทบอกว่าปิดบางระบบเองเพื่อความปลอดภัย ระหว่างตรวจขอบเขตของเหตุการณ์ร่วมกับผู้เชี่ยวชาญภายนอก เฉพาะ Nature กับ BioMed Central ก็มีวารสารราว 500 ฉบับแล้ว",
+        "basis": "แถลงการณ์บน LinkedIn ของบริษัท และการลองเข้าเว็บของ Ars Technica",
+        "caveat": "บริษัทยังไม่บอกว่าเป็นการโจมตีแบบไหน หรือมีข้อมูลหลุดหรือไม่ เนื้อหาที่ใช้สรุปเป็นช่วงต้นของบทความ",
+        "publishedAt": "2026-12-28T15:13:05.000Z",
+        "sources": [
+          {
+            "name": "Ars Technica",
+            "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/"
+          }
+        ]
       }
     ]
   }

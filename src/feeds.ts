@@ -1,5 +1,5 @@
 import { XMLParser } from "fast-xml-parser";
-import { CANDIDATES_PER_TOPIC, MAX_AGE_HOURS, MAX_CONTENT_CHARS } from "./config.ts";
+import { ARTICLES_PER_SOURCE, CONTENT_CHARS, MAX_AGE_HOURS, type Source } from "./config.ts";
 import type { Article } from "./types.ts";
 
 const parser = new XMLParser({
@@ -47,12 +47,12 @@ function linkOf(item: Node): string | null {
   }
 }
 
-export function parseFeed(xml: string, idPrefix: string, now: Date, skipUrls: ReadonlySet<string>): Article[] {
+export function parseFeed(xml: string, source: Source, now: Date, skipUrls: ReadonlySet<string>): Article[] {
   const doc = parser.parse(xml);
   const items: Node[] = doc.rss?.channel?.item ?? doc.feed?.entry ?? [];
   const oldest = now.getTime() - MAX_AGE_HOURS * 3_600_000;
   const seen = new Set(skipUrls);
-  const articles: Omit<Article, "id">[] = [];
+  const articles: Omit<Article, "id" | "source">[] = [];
 
   for (const item of items) {
     const title = toPlainText(text(item.title));
@@ -63,18 +63,18 @@ export function parseFeed(xml: string, idPrefix: string, now: Date, skipUrls: Re
     const content = [item["content:encoded"], item.content, item.description, item.summary]
       .map((value) => toPlainText(text(value)))
       .reduce((longest, value) => (value.length > longest.length ? value : longest), "");
-    articles.push({ title, url, content: content.slice(0, MAX_CONTENT_CHARS), publishedAt: new Date(published).toISOString() });
+    articles.push({ title, url, content: content.slice(0, CONTENT_CHARS), publishedAt: new Date(published).toISOString() });
   }
 
   return articles
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, CANDIDATES_PER_TOPIC)
-    .map((article, index) => ({ id: `${idPrefix}-${index + 1}`, ...article }));
+    .slice(0, ARTICLES_PER_SOURCE)
+    .map((article, index) => ({ id: `${source.id}-${index + 1}`, source, ...article }));
 }
 
-/** ดึงย่อหน้าจากตัวข่าว โดยข้ามเมนูและข้อความสมัครสมาชิกที่อยู่นอก <article> */
+/** ดึงย่อหน้าจากตัวข่าว ถ้ามี <article> จะข้ามเมนูและข้อความสมัครสมาชิกที่อยู่ข้างนอก */
 export function articleText(html: string): string {
-  const body = html.match(/<article\b[\s\S]*<\/article>/i)?.[0] ?? "";
+  const body = html.match(/<article\b[\s\S]*<\/article>/i)?.[0] ?? html;
   return [...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
     .map((match) => toPlainText(match[1]!))
     .filter((paragraph) => paragraph.length > 60)
@@ -83,9 +83,10 @@ export function articleText(html: string): string {
 
 /** ถ้าเปิดหน้าข่าวไม่ได้ ใช้คำโปรยจาก feed ต่อไป */
 export async function withFullText(article: Article): Promise<Article> {
+  if (!article.source.fullPage) return article;
   try {
     const full = articleText(await fetchText(article.url));
-    return full.length > article.content.length ? { ...article, content: full.slice(0, MAX_CONTENT_CHARS) } : article;
+    return full.length > article.content.length ? { ...article, content: full.slice(0, CONTENT_CHARS) } : article;
   } catch (error) {
     console.warn(`อ่านหน้าเต็มไม่ได้: ${article.url}`, error);
     return article;
