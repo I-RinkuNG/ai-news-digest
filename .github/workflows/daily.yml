@@ -1,0 +1,66 @@
+name: Daily digest
+
+on:
+  schedule:
+    - cron: "43 22 * * *" # 05:43 เวลาไทย
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      # push แค่สร้างหน้าใหม่จากข้อมูลเดิม จึงไม่เสียค่า AI
+      - name: Fetch and summarize news
+        if: github.event_name != 'push'
+        run: npm run digest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: npm run render
+      - name: Save digest
+        if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git add data/latest.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: update digest"
+          git pull --rebase
+          git push
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
