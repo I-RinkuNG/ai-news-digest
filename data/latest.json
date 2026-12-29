@@ -4,8 +4,8 @@
   "stories": {
     "ai": [
       {
-        "title": "Anthropic ขอโทษที่แอบเก็บข้อมูลเครื่องผู้ใช้ Claude",
-        "summary": "โดนบัญชีส่วนตัวไม่ถึง 10% ช่วง 15-27 ธ.ค. บริษัทบอกว่าทำเพื่อจับคนฟาร์มบัญชี ไม่ได้อ่านแชท ตอนนี้ปิดแล้วและกำลังลบข้อมูล ควรอัปเดตแอป",
+        "title": "Anthropic ขอโทษที่แอป Claude แอบเก็บข้อมูลเครื่องผู้ใช้",
+        "summary": "บริษัทบอกว่าทำเพื่อจับบัญชีปลอม กระทบไม่ถึง 10% ของบัญชีส่วนตัวและไม่ได้อ่านแชท ตอนนี้ปิดแล้วและกำลังลบข้อมูล อัปเดตแอปเพื่อเอาโค้ดออกได้เลย",
         "publishedAt": "2026-12-28T23:14:19.000Z",
         "sources": [
           {
@@ -28,7 +28,7 @@
       },
       {
         "title": "Google โดนแฮก โค้ด Gemini 4 สองรุ่นถูกขโมย",
-        "summary": "รุ่นที่โดนคือ Hydrogen กับ Carbon โดย Google ยังไม่บอกชัดว่า weight หลุดไปด้วยไหม แต่ยืนยันว่าไม่พบการเข้าถึงข้อมูลลูกค้า",
+        "summary": "รุ่นที่โดนคือ Hydrogen กับ Carbon โดย Google ยังไม่บอกชัดว่า weight หลุดไปด้วยไหม แต่ยืนยันว่าไม่พบร่องรอยการเข้าถึงข้อมูลผู้ใช้",
         "publishedAt": "2026-12-29T17:13:18.000Z",
         "sources": [
           {
@@ -42,8 +42,8 @@
         ]
       },
       {
-        "title": "OpenAI หันมาเน้นรายได้ก่อนยอดผู้ใช้ เตรียมเข้าตลาดหุ้น",
-        "summary": "มีรายงานว่าตั้งเป้าเข้าตลาดครึ่งแรกของปี 2027 แต่นักลงทุนบางส่วนยังลังเล เพราะรายได้ต่อปีแทบไม่ขยับจาก 5 หมื่นล้านดอลลาร์",
+        "title": "OpenAI หันมาเน้นรายได้มากกว่ายอดผู้ใช้ ก่อนเข้า IPO",
+        "summary": "ตั้งเป้าเข้าตลาดครึ่งแรกของปี 2027 แต่นักลงทุนบางส่วนยังลังเล เพราะมีรายงานว่ารายได้ต่อปีแทบไม่ขยับจาก 5 หมื่นล้านดอลลาร์",
         "publishedAt": "2026-12-29T03:32:20.000Z",
         "sources": [
           {
@@ -59,8 +59,8 @@
     ],
     "dev": [
       {
-        "title": "Codex Cloud ลองแอป iPhone และ iPad แบบสดได้แล้ว",
-        "summary": "สั่งแก้แล้วลองเล่นต่อในเบราว์เซอร์ได้เลย ใช้ได้กับ ChatGPT Plus, Pro และ Business แต่ตอน build และติดตั้งจริงยังต้องมี Mac กับ Xcode",
+        "title": "Codex Cloud ลองแอป iPhone และ iPad แบบสดๆ ได้แล้ว",
+        "summary": "สั่งแก้แล้วลองเล่นต่อได้เลยทั้งบนคอมและ iPhone ใช้ได้ในแพ็กเกจ Plus, Pro และ Business แต่ตอน build และติดตั้งจริงยังต้องมี Mac กับ Xcode",
         "publishedAt": "2026-12-29T04:10:16.000Z",
         "sources": [
           {
@@ -75,7 +75,7 @@
       },
       {
         "title": "Ansible Galaxy โดนแฮก Red Hat ปิดระบบชั่วคราว",
-        "summary": "คาดว่าโดนเจาะตั้งแต่ 7 ธ.ค. และ collection อาจถูกฝังโค้ดร้าย ใครโหลดมาใช้ช่วงนี้ควรเช็ก SHA-256 ก่อน",
+        "summary": "คาดว่าโดนเจาะตั้งแต่ 7 ธ.ค. และอาจมีโค้ดร้ายแฝงใน collection ใครโหลดมาใช้ช่วงนี้ควรเช็ก SHA-256 ก่อน",
         "publishedAt": "2026-12-29T01:19:53.000Z",
         "sources": [
           {
@@ -85,8 +85,8 @@
         ]
       },
       {
-        "title": "Lightpanda 1.0 ออกแล้ว headless browser เขียนด้วย Zig",
-        "summary": "ผู้พัฒนาเคลมว่า crawl เร็วกว่า Chrome ราว 9 เท่าและกินแรมน้อยกว่ามาก ต่อกับ Playwright และ Puppeteer ได้ แต่ยังรองรับไม่ครบ",
+        "title": "Lightpanda เบราว์เซอร์ headless สำหรับ AI ออก 1.0 แล้ว",
+        "summary": "ผู้พัฒนาเคลมว่าเร็วกว่า headless Chrome ราว 9 เท่าในเทสต์ของตัวเอง ต่อกับ Puppeteer และ Playwright ได้ แต่ยังรองรับไม่ครบ ควรลองกับงานจริงก่อน",
         "publishedAt": "2026-12-29T06:03:00.000Z",
         "sources": [
           {
@@ -98,8 +98,19 @@
     ],
     "games": [
       {
-        "title": "Brotato ระงับลงม็อดใหม่บน Workshop หลังเจอมัลแวร์",
-        "summary": "ม็อดบางตัวแอบใส่ไฟล์ .dll ที่ติดต่อเซิร์ฟเวอร์ภายนอก พอเปิดกลับมา ทีมพัฒนาจะตรวจและอนุมัติทุกม็อดเอง",
+        "title": "Sony แก้นโยบาย PlayStation ให้เอาข้อมูลเราไปพัฒนา AI ได้",
+        "summary": "ครอบคลุมถึงข้อความ เสียงแชท และคลิปเล่นเกม มีผลย้อนไปตั้งแต่ 29 ก.ย. และ PC Gamer หาทางกดปฏิเสธไม่เจอเลย",
+        "publishedAt": "2026-12-29T18:56:30.000Z",
+        "sources": [
+          {
+            "name": "PC Gamer",
+            "url": "https://www.pcgamer.com/software/ai/sony-updates-playstation-privacy-policy-allowing-it-to-develop-and-train-ai-on-users-data-with-no-way-to-opt-out/"
+          }
+        ]
+      },
+      {
+        "title": "Brotato หยุดรับม็อดใหม่บน Steam หลังมัลแวร์ระบาด",
+        "summary": "บางม็อดแฝงไฟล์ .dll ที่แอบติดต่อเซิร์ฟเวอร์ภายนอก พอกลับมาเปิดอีกครั้ง ทีมพัฒนาจะตรวจทุกม็อดก่อนขึ้น",
         "publishedAt": "2026-12-29T09:34:52.000Z",
         "sources": [
           {
@@ -109,48 +120,26 @@
         ]
       },
       {
-        "title": "GE-Proton 11-20 ออกแล้ว เล่นเกมเก่า Blizzard ดีขึ้น",
-        "summary": "มีแก้ปัญหาบน Wayland และ X11 ด้วย แต่ถ้าเล่นผ่าน Steam ปกติ ใช้ Proton ของ Valve ก็พอ ตัวนี้เหมาะกับ Heroic หรือเกมนอก Steam",
-        "publishedAt": "2026-12-29T09:26:04.000Z",
-        "sources": [
-          {
-            "name": "GamingOnLinux",
-            "url": "https://www.gamingonlinux.com/2026/12/ge-proton-11-20-brings-improvements-for-classic-blizzard-games-plus-fixes-for-wayland-and-x11/"
-          }
-        ]
-      },
-      {
-        "title": "มีคนยัด neural network ลงใน Super Mario Bros. ปี 1985",
-        "summary": "มันเล่นผ่านด่านแรกได้เอง โดยส่งโค้ดเข้าเกมผ่านการกดจอยล้วนๆ เทคนิคเดียวกันนี้มีคนเอาไปรัน DOOM ด้วย",
-        "publishedAt": "2026-12-29T14:46:22.000Z",
+        "title": "แผ่น PS3 รุ่นเก่าเริ่มเปิดไม่ติด ทั้งที่แผ่นดูปกติ",
+        "summary": "ส่วนใหญ่เป็นแผ่นที่ผลิตก่อนปี 2010 และขึ้น error 80010514 นักสะสมคาดว่าส่วนเก็บคีย์บนแผ่นเสื่อมจากการผลิต แต่ยังเป็นแค่ข้อสันนิษฐาน",
+        "publishedAt": "2026-12-29T16:45:00.000Z",
         "sources": [
           {
             "name": "Tom's Hardware",
-            "url": "https://www.tomshardware.com/software/programming/hobbyists-run-neural-networks-and-doom-inside-1985s-super-mario-bros-game-controller-only-memory-exploit-injects-code-right-into-nes-ram"
+            "url": "https://www.tomshardware.com/video-games/retro-gaming/mysterious-ps3-disc-error-prevents-pre-2010-games-from-running-on-original-consoles-collectors-blame-a-latent-flaw-in-black-label-pressings-that-damages-discs-encryption-keys"
           }
         ]
       }
     ],
     "tech": [
       {
-        "title": "นักวิจัยเจาะกุญแจ RSA ที่จีนใช้ออกพาสปอร์ตได้ 38 ชุด",
-        "summary": "สาเหตุคือใช้จำนวนเฉพาะซ้ำกัน เลยคำนวณหากุญแจลับได้ เสี่ยงโดนปลอมข้อมูลในชิป ล่าสุด ICAO เพิกถอนกุญแจชุดนี้แล้ว",
+        "title": "นักวิจัยเจาะกุญแจ RSA ของพาสปอร์ตจีนได้ 38 ชุด",
+        "summary": "ต้นเหตุคือใช้จำนวนเฉพาะซ้ำกัน เลยคำนวณหากุญแจลับได้ง่ายและเสี่ยงโดนปลอมข้อมูลในชิป ICAO เพิกถอนกุญแจแล้ว แต่อาจต้องออกเล่มใหม่",
         "publishedAt": "2026-12-28T17:26:07.000Z",
         "sources": [
           {
             "name": "Blognone",
             "url": "https://www.blognone.com/node/152503"
-          }
-        ]
-      },
-      {
-        "title": "Maybank สิงคโปร์โดนแฮก เงินลูกค้า 138 คนถูกโอนออก",
-        "summary": "เสียหายราว 6 ล้านบาท และมีบัญชีถูกเข้าถึงข้อมูล 1,160 ราย ตอนนี้ปิดเว็บไว้ ส่วนแอปมือถือยังใช้ได้แต่ลดวงเงินต่อวัน",
-        "publishedAt": "2026-12-28T06:27:26.000Z",
-        "sources": [
-          {
-            "name": "Blognone",
-            "url": "https://www.blognone.com/node/152500"
           }
         ]
       },
@@ -166,6 +155,17 @@
           {
             "name": "Blognone",
             "url": "https://www.blognone.com/node/152506"
+          }
+        ]
+      },
+      {
+        "title": "Maybank สิงคโปร์โดนแฮก เงินลูกค้า 138 คนถูกโอนออก",
+        "summary": "เสียหายราว 6 ล้านบาท และคนร้ายเข้าถึงข้อมูลบัญชีได้ 1,160 ราย ตอนนี้เว็บปิดอยู่ ส่วนแอปมือถือยังใช้ได้แต่ลดวงเงินต่อวัน",
+        "publishedAt": "2026-12-28T06:27:26.000Z",
+        "sources": [
+          {
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152500"
           }
         ]
       }
