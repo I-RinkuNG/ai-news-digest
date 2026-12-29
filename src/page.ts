@@ -14,7 +14,7 @@ function renderStory(story: Story): string {
   const published = format(new Date(story.publishedAt), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   return `<article>
 <h3${story.summary === null ? ' lang="en"' : ""}><a href="${escapeHtml(story.url)}">${escapeHtml(story.title)}</a></h3>
-${story.summary === null ? "" : `<p>${escapeHtml(story.summary)}</p>\n`}<time datetime="${escapeHtml(story.publishedAt)}">${published} น.</time>
+${story.summary === null ? "" : story.summary.split(/\n+/).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>\n`).join("")}<time datetime="${escapeHtml(story.publishedAt)}">${published} น.</time>
 </article>`;
 }
 
@@ -59,7 +59,7 @@ section > header { margin-bottom: 1.25rem; }
 h2 { font-size: 1.75rem; line-height: 1.4; }
 section > header p, time { color: var(--soft); font-size: .9375rem; }
 article + article { margin-top: 2.25rem; }
-article p { max-width: 38rem; margin-top: .375rem; }
+article p { max-width: 38rem; margin-top: .5rem; }
 h3 { max-width: 38rem; font-size: 1.25rem; font-weight: 600; line-height: 1.55; }
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--day); text-decoration-thickness: .15em; text-underline-offset: .28em; }
 a:hover { background: var(--day); color: #211d2e; }

@@ -1,85 +1,85 @@
 {
   "date": "2026-12-30",
-  "summarized": false,
+  "summarized": true,
   "stories": {
     "ai": [
       {
-        "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
-        "summary": null,
-        "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
-        "publishedAt": "2026-12-29T16:05:00.000Z"
+        "title": "แฮ็กเกอร์ขโมยโค้ดของโมเดล Gemini 4 สองรุ่นจาก Google",
+        "summary": "ผู้บุกรุกใช้ช่องโหว่ที่เกี่ยวกับบัญชีของพนักงาน เจาะเข้าสภาพแวดล้อมทดสอบบน cloud ของ Google เมื่อวันที่ 24-25 ธันวาคม และคัดลอกโค้ดของ Gemini 4 Hydrogen กับ Gemini 4 Carbon ไปก่อนถูกตัดการเข้าถึง\nGoogle พูดถึงแค่โค้ด ไม่ได้บอกว่า model weights หลุดไปด้วยหรือไม่ บริษัทระบุว่าไม่พบร่องรอยการแก้ไขโมเดล คนในเกี่ยวข้อง หรือการเข้าถึงข้อมูลลูกค้าและข้อมูลฝึกโมเดล บริการยังทำงานตามปกติ และกำลังสอบสวนร่วมกับเจ้าหน้าที่",
+        "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/",
+        "publishedAt": "2026-12-29T17:35:23.000Z"
       },
       {
-        "title": "AI will get cheaper to use, and pricier to build, in 2027",
-        "summary": null,
-        "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
-        "publishedAt": "2026-12-29T15:45:00.000Z"
+        "title": "Anthropic ขอโทษที่แอป Claude แอบเก็บข้อมูลเครื่องผู้ใช้",
+        "summary": "Anthropic ยอมรับว่าโมดูลทดสอบชื่อ Umber Finch เก็บข้อมูลเกินจำเป็นและไม่ได้แจ้งผู้ใช้ให้ชัดเจน หลังมีผู้ใช้ X ไปพบเอง ตอนนี้ปิดการทำงานให้ทุกคนแล้วและกำลังลบข้อมูลที่เก็บไป แอป iOS และ Android ก็มีการตรวจแบบเดียวกันและถูกปิดแล้วเช่นกัน\nโมดูลนี้ทำงานใน Claude Desktop ช่วง 15-27 ธันวาคม กระทบบัญชี Free, Pro, Max และ Ultra ไม่ถึง 10% โดยเก็บรหัสประจำเครื่อง สเปก การใช้ VPN และการตั้งค่าระบบ บริษัทบอกว่าทำเพื่อจับการสร้างบัญชีปลอมจำนวนมาก บัญชี Team, Enterprise, API และ Claude Code ใน terminal ไม่ได้รับผลกระทบ",
+        "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/",
+        "publishedAt": "2026-12-29T14:02:07.000Z"
       },
       {
-        "title": "AI’s gift to workers in 2027 could be more security holes to patch",
-        "summary": null,
-        "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
-        "publishedAt": "2026-12-28T22:30:28.000Z"
+        "title": "OpenAI หันมาเน้นรายได้มากกว่าจำนวนผู้ใช้ ก่อนเข้าตลาดหุ้นปี 2027",
+        "summary": "Greg Brockman ประธาน OpenAI แจ้งพนักงานว่าตัวชี้วัดสำคัญที่สุดจากนี้คือรายได้ และต้องใช้พลังประมวลผลให้คุ้มขึ้นเพื่อเอาไปทำเงิน Financial Times รายงานว่าบริษัทยังวางแผนเข้าตลาดหุ้นในครึ่งแรกของปี 2027\nแผนเพิ่มรายได้มีทั้งโมเดลเฉพาะทาง โฆษณา ชิปของตัวเอง และการขายผ่าน cloud ของ Microsoft, Amazon และ Google นักลงทุนบางส่วนยังกังวลเรื่องทิศทางและผู้บริหารที่ลาออกหลายคน รวมถึงมูลค่าที่ตั้งไว้ 1.25 ล้านล้านดอลลาร์",
+        "url": "https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/",
+        "publishedAt": "2026-12-29T11:00:10.000Z"
       }
     ],
     "dev": [
       {
-        "title": "QCon AI New York 2026: The Future of the Engineering Org",
-        "summary": null,
-        "url": "https://www.infoq.com/news/2026/12/future-engineering-org/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-        "publishedAt": "2026-12-29T18:06:00.000Z"
-      },
-      {
-        "title": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
-        "summary": null,
-        "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-        "publishedAt": "2026-12-29T11:00:00.000Z"
-      },
-      {
-        "title": "Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation",
-        "summary": null,
+        "title": "Lightpanda 1.0 ออกแล้ว headless browser เขียนด้วย Zig สำหรับ AI agent",
+        "summary": "Lightpanda ออกรุ่น 1.0 หลังอยู่ในช่วง beta สองปี เป็น browser แบบไม่มีหน้าจอที่เขียนใหม่ทั้งหมดด้วย Zig เพื่อใช้แทน headless Chrome ในงาน AI agent, scraping และ automation ต่อกับ Puppeteer, Playwright และ Selenium ได้\nผลทดสอบของผู้พัฒนาเองบอกว่า crawl 933 หน้าใช้ 4.81 วินาทีกับ RAM 123 MB เทียบกับ Chrome ที่ใช้ 46.70 วินาทีกับ 2 GB แต่ยังไม่ใช่ผลทดสอบอิสระ และการรองรับเว็บยังไม่ครบ ใน Selenium ผ่าน 43 จาก 66 ข้อ ขณะที่ Chrome ผ่าน 65 จึงควรลองกับงานจริงก่อนย้าย ตัวโค้ดเปิดภายใต้ AGPL-3.0",
         "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
         "publishedAt": "2026-12-29T06:03:00.000Z"
+      },
+      {
+        "title": "Grab ออกแบบบริการข้อมูลร้านค้าใหม่ กัน cache ล่มแล้วลาม",
+        "summary": "เดิมเมื่อ Redis มีปัญหา คำขออ่านทั้งหมดจะไหลไปที่ฐานข้อมูล แล้วการ retry ยิ่งซ้ำเติมจนระบบอื่นล่มตาม Grab จึงแบ่งคำขอเป็นสามระดับ คือ P0 สำหรับงานที่ผู้ใช้รออยู่ P1 สำหรับงานทั่วไป และ P2 สำหรับงานเบื้องหลังที่รอได้\nระบบใหม่จำกัดจำนวนคำขอที่ลงฐานข้อมูลด้วย token budget ตัด P2 ทิ้งก่อนเมื่อ cache มีปัญหา และแยก connection pool กับ circuit breaker ตามระดับ ทีมงานยังลดทราฟฟิกของแต่ละ client ได้โดยไม่ต้อง deploy ใหม่ ในการทดสอบ ฐานข้อมูลใช้ CPU เฉลี่ยน้อยลงเมื่อโหลดสูง",
+        "url": "https://www.infoq.com/news/2026/12/grab-merchant-data-resilience/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+        "publishedAt": "2026-12-28T14:08:00.000Z"
+      },
+      {
+        "title": "Uber ทดสอบ failover บนระบบจริงอัตโนมัติ เดือนละราว 2,000 ครั้ง",
+        "summary": "Uber สร้างระบบชื่อ Muttloader ที่ย้ายทราฟฟิกจริงไปรวมบนเครื่องจำนวนน้อยลง เพื่อดูว่าบริการยังไหวไหมถ้าต้องรับโหลดแทนภูมิภาคที่ล่ม และหยุดเองเมื่อพบว่าบริการเริ่มแย่ลง\nที่มาคือเหตุการณ์ปี 2020 ที่การย้ายทราฟฟิกหนีฐานข้อมูลล่มทำให้อีกภูมิภาคล่มตาม และออเดอร์ Uber Eats ราวครึ่งหนึ่งไม่มีคนส่งอยู่หลายชั่วโมง ปัจจุบันระบบนี้ครอบคลุมเกือบ 500 บริการ และช่วงปลายปี 2025 พบบริการสำคัญ 39 ตัวที่จะรับโหลดช่วงเทศกาลไม่ไหว ทีมจึงแก้ได้ทัน",
+        "url": "https://www.infoq.com/news/2026/12/uber-failover-testing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+        "publishedAt": "2026-12-28T12:00:00.000Z"
       }
     ],
     "games": [
       {
-        "title": "Marbles on Stream developer says it won't \"abandon\" AI tools after Twitch boycott and Steam review backlash",
-        "summary": null,
-        "url": "https://www.eurogamer.net/marbles-on-stream-ai-backlash-ceo-responds",
-        "publishedAt": "2026-12-29T15:52:10.000Z"
+        "title": "ผู้สร้าง Tabletop Simulator ยืนยันไม่ใช้ภาพจาก AI แต่ใช้ AI ช่วยเขียนโค้ด",
+        "summary": "Berserk Games ออกแถลงการณ์หลังผู้เล่นสงสัยว่าอัปเดต 2.0 ใช้ภาพจาก AI โดยยืนยันว่าโลโก้ ภาพ โมเดล และทุกอย่างที่ผู้เล่นเห็นไม่ได้สร้างด้วย generative AI แต่ยอมรับว่าใช้ AI ช่วยเขียนโค้ด ทำเทสต์ และหาบั๊ก\nทีมงานบอกว่า AI ช่วยมากตอนเขียนระบบเก่าใหม่ เพราะ Unity กำลังเลิกรองรับบางส่วน และไม่ได้แจ้งบนหน้า Steam เพราะ Valve ให้แจ้งเฉพาะสิ่งที่ผู้เล่นเห็น ผู้เล่นหลายคนยังไม่พอใจวิธีสื่อสาร ทีมงานยังขอโทษที่อัปเดต 2.0 ทำให้เกมที่เล่นค้างไว้และ mod เดิมพังด้วย",
+        "url": "https://www.pcgamer.com/gaming-industry/game-development/tabletop-simulator-dev-uses-ai-assisted-programming-but-denies-use-of-ai-generated-art-following-community-suspicions/",
+        "publishedAt": "2026-12-28T22:42:48.000Z"
       },
       {
-        "title": "GTA 6's credited Boobie Ike hits back at lawsuit claiming the character was based on someone else",
-        "summary": null,
-        "url": "https://www.eurogamer.net/gta-6-actor-lawsuit-rockstar-boobie-ike-likeness",
-        "publishedAt": "2026-12-29T15:14:20.000Z"
+        "title": "PC Gamer ยกให้ Steam Frame เป็นแว่น VR ที่ดีที่สุดของปี 2026",
+        "summary": "Steam Frame ของ Valve ได้รางวัลเพราะหยิบมาเล่นได้ทันที เป็นแว่นไร้สายน้ำหนักเบา ไม่ต้องตั้งเสาจับตำแหน่งแบบ Valve Index และจับการเคลื่อนไหวได้แม่นแม้ในที่มืด\nจอละเอียด 2160 x 2160 มีรุ่น 256 GB กับ 1 TB และใช้การติดตามดวงตาช่วยลดภาระการสตรีมภาพ ผู้รีวิวบอกว่าภาพยังสู้รุ่นแพงอย่าง Pimax Dream Air ราคา 2,300 ดอลลาร์ไม่ได้ แต่เป็นตัวที่หยิบมาใช้บ่อยที่สุดเพราะสมดุลกว่า",
+        "url": "https://www.pcgamer.com/hardware/vr-hardware/pc-gamer-hardware-awards-the-best-vr-headset-of-2026-is-the-steam-frame/",
+        "publishedAt": "2026-12-29T14:00:00.000Z"
       },
       {
-        "title": "Konami wants \"second and third waves\" of Silent Hill games, with more Silent Hill 1 remake news to come",
-        "summary": null,
-        "url": "https://www.eurogamer.net/silent-hill-second-third-wave-silent-hill-1-remake-okamoto",
-        "publishedAt": "2026-12-29T14:30:30.000Z"
+        "title": "ปี 2026 เป็นปีทองของเกมคลาสสิกบน PC",
+        "summary": "PC Gamer รวมเกมเก่าที่กลับมาในปีนี้ Pillars of Eternity ทั้งสองภาครองรับจอยแล้ว และภาคแรกได้โหมด turn-based เพิ่ม ส่วน Thief: The Dark Project ฉบับ remaster โดย Nightdive ได้รางวัลจาก PC Gamer พร้อมแคมเปญใหม่ที่ได้รับคำชม\nEA นำเกมเก่า 25 เกมลง Steam รวมถึง Theme Hospital และซีรีส์ Ultima โดยเจ็ดเกมเป็นฉบับปรับปรุงใหม่ เช่น Road Rash และ Wing Commander ส่วน Metal Gear Solid 4 ก็ออกจาก PS3 ได้เสียทีหลังผ่านไป 18 ปี",
+        "url": "https://www.pcgamer.com/games/2026-was-an-all-timer-year-for-classic-games-including-some-that-seemed-totally-dead/",
+        "publishedAt": "2026-12-29T15:00:00.000Z"
       }
     ],
     "tech": [
       {
-        "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
-        "summary": null,
-        "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
-        "publishedAt": "2026-12-29T18:10:01.000Z"
+        "title": "เว็บวารสารวิทยาศาสตร์ Springer Nature ล่มห้าวันจากเหตุด้านไซเบอร์",
+        "summary": "งานวิจัยในเครือ Springer Nature ทั้ง Nature, Springer และ BioMed Central เข้าไม่ได้ตั้งแต่วันที่ 24 ธันวาคม และยังไม่มีกำหนดว่าจะกลับมาเมื่อไร เฉพาะ Nature กับ BioMed Central ก็มีวารสารราว 500 ฉบับแล้ว\nหน้าเว็บขึ้นข้อความ 503 Service Unavailable เพราะ CDN ติดต่อเซิร์ฟเวอร์ต้นทางไม่ได้ บริษัทบอกว่าปิดบางระบบเองเพื่อความปลอดภัย ระหว่างตรวจสอบขอบเขตของเหตุการณ์ร่วมกับผู้เชี่ยวชาญภายนอก",
+        "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/",
+        "publishedAt": "2026-12-28T15:13:05.000Z"
       },
       {
-        "title": "A look ahead at health news to watch in 2027 after a brutal year with RFK Jr.",
-        "summary": null,
-        "url": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
-        "publishedAt": "2026-12-29T13:00:18.000Z"
+        "title": "สหรัฐใช้ไฟเพิ่ม 3% แต่ไฟจากถ่านหินลดลงกว่า 6%",
+        "summary": "รายงานของ EIA ที่มีข้อมูลถึงเดือนตุลาคม 2026 ระบุว่าถ่านหินเหลือแค่ 15% ของการผลิตไฟฟ้าในสหรัฐ แม้รัฐบาล Trump สัญญาว่าจะฟื้นถ่านหินและความต้องการไฟเพิ่มขึ้นมาก\nเมื่อเทียบกับช่วงเดียวกันของปีก่อน สัดส่วนถ่านหินลดลง 1.5 จุด ส่วนพลังงานแสงอาทิตย์เพิ่มขึ้นกว่า 1 จุด ก๊าซธรรมชาติ นิวเคลียร์ น้ำ และลมแทบไม่เปลี่ยน",
+        "url": "https://arstechnica.com/science/2026/12/trumps-attempts-to-prop-up-coal-arent-working/",
+        "publishedAt": "2026-12-28T21:06:04.000Z"
       },
       {
-        "title": "Film Technica: Our top picks for the best films of 2026",
-        "summary": null,
-        "url": "https://arstechnica.com/culture/2026/12/film-technica-our-top-picks-for-the-best-films-of-2026/",
-        "publishedAt": "2026-12-29T12:00:15.000Z"
+        "title": "นักวิทยาศาสตร์ทำให้เซลล์ปลานีออนปล่อยแสงเลเซอร์ได้",
+        "summary": "ทีมวิจัยที่เคยทำให้ขนนกยูงปล่อยแสงเลเซอร์ได้เมื่อปีที่แล้ว ทำซ้ำได้อีกครั้งกับเซลล์ของปลานีออน ปลาตู้สีสด ผลงานตีพิมพ์ในวารสาร APL Photonics\nสีเหลือบในธรรมชาติอย่างขนนกยูงหรือปีกผีเสื้อไม่ได้มาจากเม็ดสี แต่มาจากโครงสร้างขนาดเล็กที่เรียงตัวเป็นระเบียบ ข้อมูลที่อ่านได้จาก Ars Technica มีแค่ช่วงต้นของบทความ จึงยังไม่มีรายละเอียดวิธีทดลองกับปลา",
+        "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
+        "publishedAt": "2026-12-28T19:35:02.000Z"
       }
     ]
   }

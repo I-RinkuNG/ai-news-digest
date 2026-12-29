@@ -6,7 +6,7 @@
 
 ## ทำงานอย่างไร
 
-GitHub Actions รันทุกวันราว 05:43 เวลาไทย: ดึง RSS 4 แหล่ง → Claude คัดและสรุป → บันทึก `data/latest.json` → deploy ขึ้น GitHub Pages
+GitHub Actions รันทุกวันราว 05:43 เวลาไทย: ดึง RSS 4 แหล่ง → อ่านเนื้อข่าว → Claude คัดและสรุป → บันทึก `data/latest.json` → deploy ขึ้น GitHub Pages
 
 ถ้าไม่มี `ANTHROPIC_API_KEY` หน้าเว็บจะแสดงพาดหัวต้นฉบับแทน
 

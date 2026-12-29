@@ -3,7 +3,7 @@ import type { TopicId } from "./config.ts";
 export interface Article {
   id: string;
   title: string;
-  excerpt: string;
+  content: string;
   url: string;
   publishedAt: string;
 }

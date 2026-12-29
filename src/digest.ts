@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import Anthropic from "@anthropic-ai/sdk";
 import { STORIES_PER_TOPIC, TOPICS } from "./config.ts";
-import { fetchFeed, parseFeed } from "./feeds.ts";
+import { fetchText, parseFeed, withFullText } from "./feeds.ts";
 import { summarize } from "./summarize.ts";
 import type { Candidates, Digest } from "./types.ts";
 
@@ -25,7 +25,8 @@ const skipUrls = new Set(
 const entries = await Promise.all(
   TOPICS.map(async (topic) => {
     try {
-      const articles = parseFeed(await fetchFeed(topic.feed), topic.id, now, skipUrls);
+      const latest = parseFeed(await fetchText(topic.feed), topic.id, now, skipUrls);
+      const articles = topic.fullPage ? await Promise.all(latest.map(withFullText)) : latest;
       console.log(`${topic.source}: ${articles.length} ข่าว`);
       return [topic.id, articles];
     } catch (error) {

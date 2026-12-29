@@ -1,5 +1,5 @@
 import { XMLParser } from "fast-xml-parser";
-import { CANDIDATES_PER_TOPIC, MAX_AGE_HOURS, MAX_EXCERPT_CHARS } from "./config.ts";
+import { CANDIDATES_PER_TOPIC, MAX_AGE_HOURS, MAX_CONTENT_CHARS } from "./config.ts";
 import type { Article } from "./types.ts";
 
 const parser = new XMLParser({
@@ -60,10 +60,10 @@ export function parseFeed(xml: string, idPrefix: string, now: Date, skipUrls: Re
     const published = Date.parse(text(item.pubDate ?? item.published ?? item.updated ?? item["dc:date"]));
     if (!title || !url || seen.has(url) || !(published >= oldest)) continue;
     seen.add(url);
-    const excerpt = [item["content:encoded"], item.content, item.description, item.summary]
+    const content = [item["content:encoded"], item.content, item.description, item.summary]
       .map((value) => toPlainText(text(value)))
       .reduce((longest, value) => (value.length > longest.length ? value : longest), "");
-    articles.push({ title, url, excerpt: excerpt.slice(0, MAX_EXCERPT_CHARS), publishedAt: new Date(published).toISOString() });
+    articles.push({ title, url, content: content.slice(0, MAX_CONTENT_CHARS), publishedAt: new Date(published).toISOString() });
   }
 
   return articles
@@ -72,7 +72,27 @@ export function parseFeed(xml: string, idPrefix: string, now: Date, skipUrls: Re
     .map((article, index) => ({ id: `${idPrefix}-${index + 1}`, ...article }));
 }
 
-export async function fetchFeed(url: string): Promise<string> {
+/** ดึงย่อหน้าจากตัวข่าว โดยข้ามเมนูและข้อความสมัครสมาชิกที่อยู่นอก <article> */
+export function articleText(html: string): string {
+  const body = html.match(/<article\b[\s\S]*<\/article>/i)?.[0] ?? "";
+  return [...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map((match) => toPlainText(match[1]!))
+    .filter((paragraph) => paragraph.length > 60)
+    .join("\n");
+}
+
+/** ถ้าเปิดหน้าข่าวไม่ได้ ใช้คำโปรยจาก feed ต่อไป */
+export async function withFullText(article: Article): Promise<Article> {
+  try {
+    const full = articleText(await fetchText(article.url));
+    return full.length > article.content.length ? { ...article, content: full.slice(0, MAX_CONTENT_CHARS) } : article;
+  } catch (error) {
+    console.warn(`อ่านหน้าเต็มไม่ได้: ${article.url}`, error);
+    return article;
+  }
+}
+
+export async function fetchText(url: string): Promise<string> {
   const response = await fetch(url, {
     headers: { "user-agent": "ai-news-digest/1.0" },
     signal: AbortSignal.timeout(20_000),

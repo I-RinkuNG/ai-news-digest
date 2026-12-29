@@ -3,14 +3,14 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { test } from "node:test";
 import Anthropic from "@anthropic-ai/sdk";
-import { parseFeed, toPlainText } from "../src/feeds.ts";
+import { articleText, parseFeed, toPlainText } from "../src/feeds.ts";
 import { renderPage } from "../src/page.ts";
 import { matchPicks, summarize } from "../src/summarize.ts";
 import type { Article, Candidates, Digest } from "../src/types.ts";
 
 const now = new Date("2026-12-30T00:00:00Z");
 const article = (id: string): Article => ({
-  id, title: id, excerpt: "x", url: `https://example.com/${id}`, publishedAt: "2026-12-29T12:00:00.000Z",
+  id, title: id, content: "x", url: `https://example.com/${id}`, publishedAt: "2026-12-29T12:00:00.000Z",
 });
 const candidates: Candidates = { ai: [1, 2, 3, 4].map((n) => article(`ai-${n}`)), dev: [article("dev-1")], games: [], tech: [] };
 const pick = (id: string) => ({ id, title: `ไทย ${id}`, summary: "สรุป" });
@@ -26,7 +26,7 @@ test("อ่าน RSS: ตัดข่าวเก่า ข่าวซ้ำ 
     item("Yesterday", "https://e.com/4", "Tue, 29 Dec 2026 20:00:00 GMT"),
   ].join("")}</channel></rss>`;
   const result = parseFeed(xml, "ai", now, new Set(["https://e.com/4"]));
-  assert.deepEqual(result.map((a) => [a.id, a.title, a.url, a.excerpt]), [
+  assert.deepEqual(result.map((a) => [a.id, a.title, a.url, a.content]), [
     ["ai-1", "It’s new", "https://e.com/2?a=1&b=2", "A & B"],
     ["ai-2", "Older", "https://e.com/1", "A & B"],
   ]);
@@ -39,6 +39,11 @@ test("อ่าน Atom", () => {
 
 test("ลบ HTML ที่ถูก escape", () => {
   assert.equal(toPlainText("&lt;p&gt;5 &amp;lt; 6&lt;/p&gt;<script>x()</script>"), "5 < 6");
+});
+
+test("อ่านเนื้อข่าวเฉพาะย่อหน้ายาวใน article", () => {
+  const long = "x".repeat(61);
+  assert.equal(articleText(`<p>${long}menu</p><article><p>short</p><p>${long}</p></article><p>${long}</p>`), long);
 });
 
 test("ใช้เฉพาะ id ที่มีจริง ไม่ซ้ำ และไม่เกิน 3 ข่าว", () => {
@@ -78,10 +83,11 @@ test("แปลงคำตอบ AI เป็นข่าว และหยุ
 test("หน้าเว็บ escape ข้อความและใช้วันกับสีตามเวลาไทย", () => {
   const digest: Digest = {
     date: "2026-12-30", summarized: true,
-    stories: { ai: [{ title: "<script>", summary: '"&', url: "https://e.com/?a=1&b=2", publishedAt: now.toISOString() }], dev: [], games: [], tech: [] },
+    stories: { ai: [{ title: "<script>", summary: '"&\nย่อหน้าสอง', url: "https://e.com/?a=1&b=2", publishedAt: now.toISOString() }], dev: [], games: [], tech: [] },
   };
   const html = renderPage(digest);
   assert.ok(!html.includes("<script>"));
+  assert.match(html, /<p>ย่อหน้าสอง<\/p>/);
   assert.match(html, /<h1>วันพุธ<\/h1>/);
   assert.match(html, /30 ธันวาคม 2569/);
   assert.match(html, /--day: #6ccb7f/);
