@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
-import { createServer } from "node:http";
-import type { AddressInfo } from "node:net";
 import { test } from "node:test";
-import Anthropic from "@anthropic-ai/sdk";
+import type { Ask } from "../src/claude.ts";
 import { articleText, parseFeed, toPlainText } from "../src/feeds.ts";
 import { renderPage } from "../src/page.ts";
 import { SOURCES } from "../src/config.ts";
@@ -72,35 +70,16 @@ test("ตัดความเห็น โฆษณา ข่าวลือ �
   assert.deepEqual(result.map((story) => story.articles.map((a) => a.id)), [["decoder-2"]]);
 });
 
-async function withFakeApi(replies: unknown[], run: (client: Anthropic) => Promise<void>) {
-  const server = createServer((_req, res) => {
-    const reply = replies.shift();
-    res.setHeader("content-type", "application/json");
-    res.end(JSON.stringify({
-      id: "msg_1", type: "message", role: "assistant", model: "fake", stop_reason: reply ? "end_turn" : "refusal", stop_sequence: null,
-      content: reply ? [{ type: "text", text: JSON.stringify(reply) }] : [],
-      usage: { input_tokens: 1, output_tokens: 1 },
-    }));
-  });
-  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
-  try {
-    await run(new Anthropic({ apiKey: "test", baseURL: `http://127.0.0.1:${(server.address() as AddressInfo).port}` }));
-  } finally {
-    server.closeAllConnections();
-    server.close();
-  }
-}
+const fakeAsk = (...replies: unknown[]): Ask => async (_system, _input, schema) => schema.parse(replies.shift());
 
 test("คัด เทียบ เขียน และหยุดเมื่อคำตอบใช้ไม่ได้", async () => {
   const selection = { stories: [candidate(["decoder-1", "engadget-1"])] };
   const writing = { stories: [{ id: "ai-1", title: "ไทย", summary: "สรุป", basis: "แถลงการณ์", caveat: null }] };
-  await withFakeApi([selection, writing], async (client) => {
-    const [story] = (await edit(articles, client)).ai;
-    assert.equal(story?.title, "ไทย");
-    assert.deepEqual(story?.sources.map((s) => s.name), ["The Decoder", "Engadget"]);
-  });
-  await withFakeApi([selection, { stories: [] }], (client) => assert.rejects(edit(articles, client), /ai-1/));
-  await withFakeApi([], (client) => assert.rejects(edit(articles, client), /refusal/));
+  const [story] = (await edit(articles, fakeAsk(selection, writing))).ai;
+  assert.equal(story?.title, "ไทย");
+  assert.deepEqual(story?.sources.map((s) => s.name), ["The Decoder", "Engadget"]);
+  await assert.rejects(edit(articles, fakeAsk(selection, { stories: [] })), /ai-1/);
+  await assert.rejects(edit(articles, fakeAsk({ stories: [] })), /เกณฑ์/);
 });
 
 test("หน้าเว็บ escape ข้อความและใช้วันกับสีตามเวลาไทย", () => {

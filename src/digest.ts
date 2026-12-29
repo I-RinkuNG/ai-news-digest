@@ -1,5 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
-import Anthropic from "@anthropic-ai/sdk";
+import { askClaude, canAsk } from "./claude.ts";
 import { SOURCES, STORIES_PER_TOPIC, TOPICS } from "./config.ts";
 import { edit } from "./editor.ts";
 import { fetchText, parseFeed } from "./feeds.ts";
@@ -32,12 +32,12 @@ const articles = (
 ).flat();
 if (!articles.length) throw new Error("ไม่มีข่าวใหม่จากทุกแหล่ง จึงคงหน้าเดิมไว้");
 
-const summarized = Boolean(process.env.ANTHROPIC_API_KEY);
+const summarized = canAsk;
 let stories: Digest["stories"];
 if (summarized) {
-  stories = await edit(articles, new Anthropic());
+  stories = await edit(articles, askClaude);
 } else {
-  console.warn("ไม่มี ANTHROPIC_API_KEY จึงแสดงพาดหัวต้นฉบับแทนสรุป");
+  console.warn("ไม่มี CLAUDE_CODE_OAUTH_TOKEN จึงแสดงพาดหัวต้นฉบับแทนสรุป");
   stories = { ai: [], dev: [], games: [], tech: [] };
   for (const topic of TOPICS) {
     stories[topic.id] = articles

@@ -8,7 +8,7 @@
 
 GitHub Actions รันทุกวันราว 05:43 เวลาไทย: ดึง RSS จากหลายสื่อ → คัดตามเกณฑ์ → อ่านเทียบกันแล้วสรุป → บันทึก `data/latest.json` → deploy ขึ้น GitHub Pages
 
-ถ้าไม่มี `ANTHROPIC_API_KEY` หน้าเว็บจะแสดงพาดหัวต้นฉบับแทน
+ใช้โควตาแผน Claude ผ่าน secret `CLAUDE_CODE_OAUTH_TOKEN` (สร้างด้วย `claude setup-token` อายุหนึ่งปี) ไม่ใช้ API ที่คิดเงินแยก ถ้าไม่มี token หน้าเว็บจะแสดงพาดหัวต้นฉบับแทน
 
 ## เกณฑ์คัดข่าว
 
@@ -25,7 +25,7 @@ GitHub Actions รันทุกวันราว 05:43 เวลาไทย:
 
 ```sh
 npm ci
-npm run digest     # ดึงและสรุปข่าว (เสียค่า API ถ้ามี key ใน .env)
+npm run digest     # ดึงและสรุปข่าว (ใช้โควตา Claude ถ้ามี token หรือ CLAUDE_BIN ใน .env)
 npm run render     # สร้าง dist/index.html
 npm test
 npm run typecheck

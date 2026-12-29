@@ -16,7 +16,7 @@ permissions: {}
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: write
       pages: read
@@ -28,12 +28,14 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm test
-      # push แค่สร้างหน้าใหม่จากข้อมูลเดิม จึงไม่เสียค่า AI
+      # push แค่สร้างหน้าใหม่จากข้อมูลเดิม จึงไม่ใช้โควตา Claude
       - name: Fetch and summarize news
         if: github.event_name != 'push'
-        run: npm run digest
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.358
+          npm run digest
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - run: npm run render
       - name: Save digest
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'
