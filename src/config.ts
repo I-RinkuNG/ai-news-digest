@@ -33,6 +33,7 @@ export interface Source {
  * ที่ห้าม: BBC, The Guardian, The Register, TechCrunch, The Verge, Eurogamer, MIT Technology Review
  * VGC และ Gematsu ปฏิเสธโปรแกรมและให้คำโปรยสั้นเกินไป จึงไม่ใช้
  * Ars Technica ไม่ให้โปรแกรมเปิดหน้าเว็บ จึงใช้แค่เนื้อหาใน RSS
+ * THE STANDARD และ GamingDose: เงื่อนไขการใช้งานกำหนดให้ขออนุญาตเป็นลายลักษณ์อักษรก่อนนำเนื้อหาไปใช้ จึงไม่ใช้จนกว่าจะได้รับอนุญาต
  */
 export const SOURCES: readonly Source[] = [
   { id: "decoder", name: "The Decoder", owner: "The Decoder", topic: "ai", feed: "https://the-decoder.com/feed/", fullPage: true },
@@ -45,4 +46,6 @@ export const SOURCES: readonly Source[] = [
   { id: "engadget", name: "Engadget", owner: "Engadget", topic: "tech", feed: "https://www.engadget.com/rss.xml", fullPage: true },
   { id: "toms", name: "Tom's Hardware", owner: "Future", topic: "tech", feed: "https://www.tomshardware.com/feeds/all", fullPage: false },
   { id: "blognone", name: "Blognone", owner: "Blognone", topic: "tech", feed: "https://www.blognone.com/atom.xml", fullPage: false },
+  { id: "techsauce", name: "Techsauce", owner: "Techsauce", topic: "tech", feed: "https://techsauce.co/feed", fullPage: false },
+  { id: "droidsans", name: "Droidsans", owner: "Droidsans", topic: "tech", feed: "https://droidsans.com/feed/", fullPage: false },
 ];
