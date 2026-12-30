@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-31",
+  "summarized": true,
+  "stories": {
+    "ai": [
+      {
+        "title": "Google โดนเจาะระบบทดสอบ โค้ด Gemini 4 ถูกขโมย",
+        "summary": "Google ไม่พบว่าข้อมูลผู้ใช้หลุด แต่ยังไม่บอกว่า model weights โดนไปด้วยไหม ส่วน Anthropic มีรายงานว่าเจอความพยายามคล้ายกันแต่กันไว้ได้",
+        "publishedAt": "2026-12-30T02:49:47.000Z",
+        "sources": [
+          {
+            "name": "The Decoder",
+            "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/"
+          },
+          {
+            "name": "Techsauce",
+            "url": "https://techsauce.co/ai/google-gemini-4-testing-environment-breach"
+          },
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/"
+          }
+        ]
+      },
+      {
+        "title": "NYT เผย SpaceX แอบใช้คำตอบ Claude เทรน Grok",
+        "summary": "ทำมานานกว่าปีทั้งที่ผิดเงื่อนไข พอโดนบล็อกก็เลี่ยงไปใช้บัญชีส่วนตัว ล่าสุดทีมเทรน Grok ถูกตัดสิทธิ์ใช้ Claude ถาวรแล้ว",
+        "publishedAt": "2026-12-30T17:35:15.000Z",
+        "sources": [
+          {
+            "name": "The Decoder",
+            "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/"
+          },
+          {
+            "name": "Engadget",
+            "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/"
+          }
+        ]
+      },
+      {
+        "title": "Claude Opus 5.6 เก็บข้อมูลลูกค้าองค์กร 30 วัน",
+        "summary": "บริษัทที่มีสัญญา Zero Data Retention ก็โดนด้วย ทั้งผ่าน API และ Claude Code ถ้าไม่อยากให้เก็บ ยังขอยกเว้นบางกรณีหรือใช้ Opus 5.5 ได้",
+        "publishedAt": "2026-12-30T11:21:33.000Z",
+        "sources": [
+          {
+            "name": "The Decoder",
+            "url": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/"
+          }
+        ]
+      }
+    ],
+    "dev": [
+      {
+        "title": "Parcel 3 alpha มาแล้ว เขียนใหม่ด้วย Rust ทั้งตัว",
+        "summary": "ทีมงานเคลมว่า cold build เร็วขึ้นสูงสุด 100 เท่า และไม่ต้องใช้ Node.js แต่จะไม่รัน Babel หรือ PostCSS ให้เองแล้ว ใครใช้อยู่ต้องตั้งค่าเพิ่ม",
+        "publishedAt": "2026-12-30T07:52:00.000Z",
+        "sources": [
+          {
+            "name": "InfoQ",
+            "url": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+          }
+        ]
+      },
+      {
+        "title": "Ladybird เบราว์เซอร์เอนจินใหม่ ลง Windows แล้ว",
+        "summary": "ยังเป็น alpha ใช้ได้บน Windows 10 ขึ้นไปแบบ x64 บั๊กน่าจะเยอะกว่าฝั่ง Mac กับ Linux และทีมงานยังไม่รับประกันความปลอดภัย",
+        "publishedAt": "2026-12-30T22:50:38.000Z",
+        "sources": [
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/30/ladybird-brings-its-from-scratch-browser-engine-to-windows-in-first-alpha/"
+          }
+        ]
+      },
+      {
+        "title": "Microsoft เผย Windows Photos ใหม่ใช้ AI เขียนเป็นหลัก",
+        "summary": "ส่วนที่ AI เขียนคือ frontend ช่วงแรกเจอบั๊กเดิมโผล่ซ้ำแม้แก้ไปแล้ว ทีมเลยต้องเขียนสเปกให้ชัด ทดสอบให้ละเอียด และทำ skill ให้ agent 30 รายการ",
+        "publishedAt": "2026-12-29T12:43:06.000Z",
+        "sources": [
+          {
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152508"
+          }
+        ]
+      }
+    ],
+    "games": [
+      {
+        "title": "เกมย่องขโมย Thick As Thieves เปิดซอร์สโค้ดแล้ว",
+        "summary": "เกมเพิ่งออกเมื่อพฤษภาคมนี้เอง โค้ดใช้สัญญาอนุญาต MIT เอาไปทำต่อได้แทบทุกอย่าง แต่ยังต้องพึ่ง Unreal Engine ส่วนเวอร์ชัน Steam ยังอยู่เหมือนเดิม",
+        "publishedAt": "2026-12-30T16:06:10.000Z",
+        "sources": [
+          {
+            "name": "GamingOnLinux",
+            "url": "https://www.gamingonlinux.com/2026/12/thick-as-thieves-from-otherside-entertainment-goes-open-source/"
+          }
+        ]
+      },
+      {
+        "title": "EA และ Sony ปรับเงื่อนไข ใช้ข้อมูลผู้เล่นเทรน AI ได้",
+        "summary": "ไม่มีปุ่มให้ปฏิเสธ ถ้าจะใช้บริการต่อก็ต้องยอมรับ ฝั่ง Sony ดูเหมือนใส่ข้อความนี้ไว้ตั้งแต่สิงหาคม แต่เพิ่งส่งอีเมลบอกปลายธันวาคม",
+        "publishedAt": "2026-12-30T15:39:54.000Z",
+        "sources": [
+          {
+            "name": "GamingOnLinux",
+            "url": "https://www.gamingonlinux.com/2026/12/electronic-arts-and-sony-both-now-use-user-data-to-help-train-ai/"
+          }
+        ]
+      },
+      {
+        "title": "มีเครื่องมือฟรี เปิด Resizable BAR ให้ RTX 20 และ GTX 16",
+        "summary": "ไม่ต้องแฟลช BIOS แต่ต้องบูตผ่าน USB หรือพาร์ทิชันเล็กๆ ทุกครั้งที่เปิดเครื่อง ผู้พัฒนาบอกเองว่าบางเกมเร็วขึ้น บางเกมเท่าเดิมหรือช้าลงนิดหน่อย",
+        "publishedAt": "2026-12-30T13:00:00.000Z",
+        "sources": [
+          {
+            "name": "Tom's Hardware",
+            "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-gives-nvidia-rtx-20-series-and-16-series-cards-the-resizable-bar-support-nvidia-never-did-rtx-2070-owner-reports-17-percent-higher-fps-in-dead-space-remake-after-driver-tweaks"
+          }
+        ]
+      }
+    ],
+    "tech": [
+      {
+        "title": "สหรัฐฯ เปิดชื่ออัลกอริทึมเข้ารหัสที่เสี่ยงเพราะ AI",
+        "summary": "มีทั้ง P-256 ที่ใช้กับ HTTPS และ Ed25519 ที่ใช้กับ SSH key ซึ่งควรรีบย้าย ส่วน DSA ต้องจัดการทันที ทางการยังไม่บอกว่ามีคนร้ายทำตามได้หรือยัง",
+        "publishedAt": "2026-12-30T23:30:45.000Z",
+        "sources": [
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/"
+          }
+        ]
+      },
+      {
+        "title": "งานเด็กจบใหม่ในอังกฤษบนเว็บ Reed หายเกือบ 80%",
+        "summary": "ใน 4 ปีลดจาก 180,000 เหลือ 40,000 ตำแหน่ง สายเขียนโปรแกรมโดนหนักกลุ่มต้นๆ ซีอีโอ Reed โทษ AI แต่ภาษีจ้างงานที่แพงขึ้นก็มีส่วน",
+        "publishedAt": "2026-12-30T18:59:33.000Z",
+        "sources": [
+          {
+            "name": "Tom's Hardware",
+            "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-is-destroying-the-job-market-in-the-uk-a-recruitment-firm-reports-a-near-80-drop-in-jobs-for-graduates-and-programming-roles-are-among-the-most-impacted"
+          }
+        ]
+      },
+      {
+        "title": "Gmail ยอมเก็บ Send As ไว้ให้อีเมลค่ายอื่น",
+        "summary": "ยังส่งเมลในชื่อโดเมนตัวเองหรือผ่าน SMTP ได้เหมือนเดิม แต่ Gmailify กับการดึงเมลผ่าน POP จะใช้ไม่ได้ตั้งแต่มกราคม 2027",
+        "publishedAt": "2026-12-29T12:40:36.000Z",
+        "sources": [
+          {
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152507"
+          }
+        ]
+      }
+    ]
+  }
+}

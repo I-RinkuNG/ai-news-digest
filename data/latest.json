@@ -1,167 +1,155 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "summarized": true,
   "stories": {
     "ai": [
       {
-        "title": "Google โดนแฮก โค้ด Gemini 4 หลุดไปสองรุ่น",
-        "summary": "รุ่นที่โดนคือ Carbon กับ Hydrogen โดย Google ยังไม่บอกว่า weight หลุดไปด้วยไหม แต่ยืนยันว่าไม่พบการเข้าถึงข้อมูลลูกค้า",
-        "publishedAt": "2026-12-29T17:13:18.000Z",
+        "title": "Google โดนเจาะระบบทดสอบ โค้ด Gemini 4 ถูกขโมย",
+        "summary": "Google ไม่พบว่าข้อมูลผู้ใช้หลุด แต่ยังไม่บอกว่า model weights โดนไปด้วยไหม ส่วน Anthropic มีรายงานว่าเจอความพยายามคล้ายกันแต่กันไว้ได้",
+        "publishedAt": "2026-12-30T02:49:47.000Z",
         "sources": [
           {
             "name": "The Decoder",
-            "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/"
+            "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/"
+          },
+          {
+            "name": "Techsauce",
+            "url": "https://techsauce.co/ai/google-gemini-4-testing-environment-breach"
           },
           {
             "name": "SiliconANGLE",
-            "url": "https://siliconangle.com/2026/12/29/hackers-steal-code-of-googles-carbon-and-hydrogen-models/"
-          },
-          {
-            "name": "Blognone",
-            "url": "https://www.blognone.com/node/152509"
+            "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/"
           }
         ]
       },
       {
-        "title": "Anthropic ขอโทษที่ Claude แอบเก็บข้อมูลเครื่องผู้ใช้",
-        "summary": "ปิดระบบและกำลังลบข้อมูลแล้ว บริษัทบอกว่าทำเพื่อจับบัญชีปลอม กระทบผู้ใช้ Free ถึง Ultra ไม่ถึง 10% และไม่ได้อ่านแชท",
-        "publishedAt": "2026-12-29T02:24:24.000Z",
+        "title": "NYT เผย SpaceX แอบใช้คำตอบ Claude เทรน Grok",
+        "summary": "ทำมานานกว่าปีทั้งที่ผิดเงื่อนไข พอโดนบล็อกก็เลี่ยงไปใช้บัญชีส่วนตัว ล่าสุดทีมเทรน Grok ถูกตัดสิทธิ์ใช้ Claude ถาวรแล้ว",
+        "publishedAt": "2026-12-30T17:35:15.000Z",
         "sources": [
           {
             "name": "The Decoder",
-            "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/"
-          },
-          {
-            "name": "Blognone",
-            "url": "https://www.blognone.com/node/152505"
-          }
-        ]
-      },
-      {
-        "title": "สภาสหรัฐฯ เรียก 5 ซีอีโอ AI ให้การ 9 ก.พ.",
-        "summary": "มี Musk, Altman, Zuckerberg, Pichai และ Amodei ฝั่งเดโมแครตที่เพิ่งได้คุมสภาอยากออกกฎคุม AI ที่บังคับใช้ได้จริง",
-        "publishedAt": "2026-12-29T18:23:59.000Z",
-        "sources": [
-          {
-            "name": "SiliconANGLE",
-            "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/"
+            "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/"
           },
           {
             "name": "Engadget",
-            "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/"
+            "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/"
+          }
+        ]
+      },
+      {
+        "title": "Claude Opus 5.6 เก็บข้อมูลลูกค้าองค์กร 30 วัน",
+        "summary": "บริษัทที่มีสัญญา Zero Data Retention ก็โดนด้วย ทั้งผ่าน API และ Claude Code ถ้าไม่อยากให้เก็บ ยังขอยกเว้นบางกรณีหรือใช้ Opus 5.5 ได้",
+        "publishedAt": "2026-12-30T11:21:33.000Z",
+        "sources": [
+          {
+            "name": "The Decoder",
+            "url": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/"
           }
         ]
       }
     ],
     "dev": [
       {
-        "title": "เจอบั๊ก glibc อายุ 26 ปี ยึด root ได้บน Linux หลายค่าย",
-        "summary": "คนร้ายต้องมีบัญชีในเครื่องก่อน Ubuntu กับ Debian ออกแพตช์ให้หลายรุ่นแล้ว อัปเดตเสร็จควรรีบูตด้วย",
-        "publishedAt": "2026-12-29T22:28:07.000Z",
-        "sources": [
-          {
-            "name": "SiliconANGLE",
-            "url": "https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/"
-          }
-        ]
-      },
-      {
-        "title": "Codex Cloud ลองเล่นแอป iPhone ที่กำลังทำได้สดๆ",
-        "summary": "สั่งแก้แล้วลองต่อได้เลยจากคอมหรือ iPhone ใช้ได้ในแพ็กเกจ Plus, Pro และ Business แต่ตอน build และติดตั้งจริงยังต้องมี Mac กับ Xcode",
-        "publishedAt": "2026-12-29T04:10:16.000Z",
-        "sources": [
-          {
-            "name": "The Decoder",
-            "url": "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/"
-          },
-          {
-            "name": "SiliconANGLE",
-            "url": "https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/"
-          }
-        ]
-      },
-      {
-        "title": "Lightpanda เบราว์เซอร์ headless สำหรับ AI ออก 1.0 แล้ว",
-        "summary": "ผู้พัฒนาเคลมว่าเร็วกว่า headless Chrome ราว 9 เท่า ต่อกับ Puppeteer และ Playwright ได้ แต่ยังรองรับไม่ครบ ควรลองกับงานตัวเองก่อน",
-        "publishedAt": "2026-12-29T06:03:00.000Z",
+        "title": "Parcel 3 alpha มาแล้ว เขียนใหม่ด้วย Rust ทั้งตัว",
+        "summary": "ทีมงานเคลมว่า cold build เร็วขึ้นสูงสุด 100 เท่า และไม่ต้องใช้ Node.js แต่จะไม่รัน Babel หรือ PostCSS ให้เองแล้ว ใครใช้อยู่ต้องตั้งค่าเพิ่ม",
+        "publishedAt": "2026-12-30T07:52:00.000Z",
         "sources": [
           {
             "name": "InfoQ",
-            "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+            "url": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+          }
+        ]
+      },
+      {
+        "title": "Ladybird เบราว์เซอร์เอนจินใหม่ ลง Windows แล้ว",
+        "summary": "ยังเป็น alpha ใช้ได้บน Windows 10 ขึ้นไปแบบ x64 บั๊กน่าจะเยอะกว่าฝั่ง Mac กับ Linux และทีมงานยังไม่รับประกันความปลอดภัย",
+        "publishedAt": "2026-12-30T22:50:38.000Z",
+        "sources": [
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/30/ladybird-brings-its-from-scratch-browser-engine-to-windows-in-first-alpha/"
+          }
+        ]
+      },
+      {
+        "title": "Microsoft เผย Windows Photos ใหม่ใช้ AI เขียนเป็นหลัก",
+        "summary": "ส่วนที่ AI เขียนคือ frontend ช่วงแรกเจอบั๊กเดิมโผล่ซ้ำแม้แก้ไปแล้ว ทีมเลยต้องเขียนสเปกให้ชัด ทดสอบให้ละเอียด และทำ skill ให้ agent 30 รายการ",
+        "publishedAt": "2026-12-29T12:43:06.000Z",
+        "sources": [
+          {
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152508"
           }
         ]
       }
     ],
     "games": [
       {
-        "title": "Sony ขอใช้ข้อมูลผู้เล่น PlayStation ไปพัฒนา AI",
-        "summary": "ครอบคลุมถึงข้อความและเสียงแชท และยังไม่มีทางให้กดปฏิเสธ นโยบายมีผลตั้งแต่กันยายน แต่เพิ่งส่งอีเมลบอกช่วงปลายปี",
-        "publishedAt": "2026-12-29T18:56:30.000Z",
-        "sources": [
-          {
-            "name": "PC Gamer",
-            "url": "https://www.pcgamer.com/software/ai/sony-updates-playstation-privacy-policy-allowing-it-to-develop-and-train-ai-on-users-data-with-no-way-to-opt-out/"
-          },
-          {
-            "name": "Blognone",
-            "url": "https://www.blognone.com/node/152510"
-          }
-        ]
-      },
-      {
-        "title": "Brotato ระงับ Steam Workshop หลังเจอม็อดแฝงมัลแวร์",
-        "summary": "ม็อดพวกนี้มีไฟล์ .dll ที่แอบติดต่อเซิร์ฟเวอร์ภายนอก ถ้า Workshop กลับมาเปิด ทีมพัฒนาจะตรวจม็อดเองก่อนทุกตัว",
-        "publishedAt": "2026-12-29T09:34:52.000Z",
+        "title": "เกมย่องขโมย Thick As Thieves เปิดซอร์สโค้ดแล้ว",
+        "summary": "เกมเพิ่งออกเมื่อพฤษภาคมนี้เอง โค้ดใช้สัญญาอนุญาต MIT เอาไปทำต่อได้แทบทุกอย่าง แต่ยังต้องพึ่ง Unreal Engine ส่วนเวอร์ชัน Steam ยังอยู่เหมือนเดิม",
+        "publishedAt": "2026-12-30T16:06:10.000Z",
         "sources": [
           {
             "name": "GamingOnLinux",
-            "url": "https://www.gamingonlinux.com/2026/12/brotato-workshop-gets-disabled-due-to-the-rise-of-malicious-mods/"
+            "url": "https://www.gamingonlinux.com/2026/12/thick-as-thieves-from-otherside-entertainment-goes-open-source/"
           }
         ]
       },
       {
-        "title": "แผ่น PS3 รุ่นเก่าเริ่มเปิดไม่ติด ทั้งที่แผ่นดูปกติ",
-        "summary": "ส่วนใหญ่เป็นแผ่นที่ผลิตก่อนปี 2010 และขึ้นรหัส 80010514 นักสะสมคาดว่าส่วนเก็บกุญแจเข้ารหัสบนแผ่นเสื่อม แต่ยังไม่มีการยืนยัน",
-        "publishedAt": "2026-12-29T16:45:00.000Z",
+        "title": "EA และ Sony ปรับเงื่อนไข ใช้ข้อมูลผู้เล่นเทรน AI ได้",
+        "summary": "ไม่มีปุ่มให้ปฏิเสธ ถ้าจะใช้บริการต่อก็ต้องยอมรับ ฝั่ง Sony ดูเหมือนใส่ข้อความนี้ไว้ตั้งแต่สิงหาคม แต่เพิ่งส่งอีเมลบอกปลายธันวาคม",
+        "publishedAt": "2026-12-30T15:39:54.000Z",
+        "sources": [
+          {
+            "name": "GamingOnLinux",
+            "url": "https://www.gamingonlinux.com/2026/12/electronic-arts-and-sony-both-now-use-user-data-to-help-train-ai/"
+          }
+        ]
+      },
+      {
+        "title": "มีเครื่องมือฟรี เปิด Resizable BAR ให้ RTX 20 และ GTX 16",
+        "summary": "ไม่ต้องแฟลช BIOS แต่ต้องบูตผ่าน USB หรือพาร์ทิชันเล็กๆ ทุกครั้งที่เปิดเครื่อง ผู้พัฒนาบอกเองว่าบางเกมเร็วขึ้น บางเกมเท่าเดิมหรือช้าลงนิดหน่อย",
+        "publishedAt": "2026-12-30T13:00:00.000Z",
         "sources": [
           {
             "name": "Tom's Hardware",
-            "url": "https://www.tomshardware.com/video-games/retro-gaming/mysterious-ps3-disc-error-prevents-pre-2010-games-from-running-on-original-consoles-collectors-blame-a-latent-flaw-in-black-label-pressings-that-damages-discs-encryption-keys"
+            "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-gives-nvidia-rtx-20-series-and-16-series-cards-the-resizable-bar-support-nvidia-never-did-rtx-2070-owner-reports-17-percent-higher-fps-in-dead-space-remake-after-driver-tweaks"
           }
         ]
       }
     ],
     "tech": [
       {
-        "title": "กุญแจ RSA ของพาสปอร์ตจีนมีช่องโหว่ เสี่ยงโดนปลอมชิป",
-        "summary": "นักวิจัยเจอ 38 ชุดที่ใช้จำนวนเฉพาะซ้ำกัน เลยคำนวณหากุญแจลับได้ ตอนนี้ ICAO เพิกถอนกุญแจแล้ว แต่อาจต้องออกพาสปอร์ตใหม่",
-        "publishedAt": "2026-12-28T17:26:07.000Z",
+        "title": "สหรัฐฯ เปิดชื่ออัลกอริทึมเข้ารหัสที่เสี่ยงเพราะ AI",
+        "summary": "มีทั้ง P-256 ที่ใช้กับ HTTPS และ Ed25519 ที่ใช้กับ SSH key ซึ่งควรรีบย้าย ส่วน DSA ต้องจัดการทันที ทางการยังไม่บอกว่ามีคนร้ายทำตามได้หรือยัง",
+        "publishedAt": "2026-12-30T23:30:45.000Z",
         "sources": [
           {
-            "name": "Blognone",
-            "url": "https://www.blognone.com/node/152503"
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/"
           }
         ]
       },
       {
-        "title": "Moore Threads จากจีนเปิดตัวการ์ดจอ S180 แรม 96GB",
-        "summary": "บริษัทวางให้ใช้ได้ทั้งเล่นเกมและรัน AI ในเครื่อง สเปกบนกระดาษใกล้เคียง RTX 5080 แต่ยังต้องรอผลทดสอบจากคนนอก",
-        "publishedAt": "2026-12-29T19:59:46.000Z",
+        "title": "งานเด็กจบใหม่ในอังกฤษบนเว็บ Reed หายเกือบ 80%",
+        "summary": "ใน 4 ปีลดจาก 180,000 เหลือ 40,000 ตำแหน่ง สายเขียนโปรแกรมโดนหนักกลุ่มต้นๆ ซีอีโอ Reed โทษ AI แต่ภาษีจ้างงานที่แพงขึ้นก็มีส่วน",
+        "publishedAt": "2026-12-30T18:59:33.000Z",
         "sources": [
           {
             "name": "Tom's Hardware",
-            "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+            "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-is-destroying-the-job-market-in-the-uk-a-recruitment-firm-reports-a-near-80-drop-in-jobs-for-graduates-and-programming-roles-are-among-the-most-impacted"
           }
         ]
       },
       {
-        "title": "สิงคโปร์ตั้งข้อหา Megaspeed ลอบส่งเซิร์ฟเวอร์ชิป NVIDIA",
-        "summary": "ล็อตนี้มี 576 เครื่อง มูลค่าราว 162 ล้านดอลลาร์ ตำรวจตั้งข้อหาไปแล้ว 5 คนกับ 7 บริษัท และยังสอบสวนต่อ",
-        "publishedAt": "2026-12-29T02:42:23.000Z",
+        "title": "Gmail ยอมเก็บ Send As ไว้ให้อีเมลค่ายอื่น",
+        "summary": "ยังส่งเมลในชื่อโดเมนตัวเองหรือผ่าน SMTP ได้เหมือนเดิม แต่ Gmailify กับการดึงเมลผ่าน POP จะใช้ไม่ได้ตั้งแต่มกราคม 2027",
+        "publishedAt": "2026-12-29T12:40:36.000Z",
         "sources": [
           {
             "name": "Blognone",
-            "url": "https://www.blognone.com/node/152506"
+            "url": "https://www.blognone.com/node/152507"
           }
         ]
       }
