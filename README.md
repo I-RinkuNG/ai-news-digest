@@ -6,7 +6,7 @@
 
 ## ทำงานอย่างไร
 
-GitHub Actions รันทุกวันราว 05:43 เวลาไทย: ดึง RSS จากหลายสื่อ → คัดตามเกณฑ์ → อ่านเทียบกันแล้วสรุป → บันทึก `data/latest.json` → deploy ขึ้น GitHub Pages
+GitHub Actions รันทุกวันราว 05:43 เวลาไทย: ดึง RSS จากหลายสื่อ → คัดตามเกณฑ์ → อ่านเทียบกันแล้วสรุป → บันทึก `data/latest.json` และ `data/days/` (ใช้ดูข่าวย้อนหลัง) → deploy ขึ้น GitHub Pages
 
 ใช้โควตาแผน Claude ผ่าน secret `CLAUDE_CODE_OAUTH_TOKEN` (สร้างด้วย `claude setup-token` อายุหนึ่งปี) ไม่ใช้ API ที่คิดเงินแยก ถ้าไม่มี token หน้าเว็บจะแสดงพาดหัวต้นฉบับแทน
 

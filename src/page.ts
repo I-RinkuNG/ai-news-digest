@@ -22,10 +22,11 @@ ${story.summary === null ? "" : `<p class="summary" data-speech="${escapeHtml(to
 
 /** อ่านทีละข่าวด้วยเสียงในเครื่อง จำข่าวที่ค้างไว้ในเครื่อง เปิดหน้าใหม่ก็ฟังต่อได้ */
 const LISTEN_SCRIPT = `
+document.querySelector("#days")?.addEventListener("change", (event) => location.assign(event.target.value));
 const button = document.querySelector("#listen"), restart = document.querySelector("#restart"), status = document.querySelector("#listen-status");
 const posts = [...document.querySelectorAll("article")];
 if ("speechSynthesis" in window && posts.length) {
-  const KEY = "listen-position", titleOf = (post) => post.querySelector("h2").textContent;
+  const KEY = "listen-position:" + document.body.dataset.date, titleOf = (post) => post.querySelector("h2").textContent;
   const load = () => {
     try {
       return Math.max(0, posts.findIndex((post) => titleOf(post) === localStorage.getItem(KEY)));
@@ -143,7 +144,23 @@ if ("speechSynthesis" in window && posts.length) {
 }
 `;
 
-export function renderPage(digest: Digest): string {
+/** dates เรียงจากใหม่ไปเก่า วันล่าสุดอยู่ที่หน้าแรก วันอื่นอยู่ใน days/ */
+function renderDays(current: string, dates: readonly string[]): string {
+  if (dates.length < 2) return "";
+  const root = current === dates[0] ? "" : "../";
+  const hrefOf = (date: string) => (date === dates[0] ? root || "./" : `${root}days/${date}.html`);
+  const nameOf = (date: string) => format(new Date(`${date}T12:00:00+07:00`), { weekday: "short", day: "numeric", month: "short", year: "2-digit" });
+  const index = dates.indexOf(current);
+  const older = dates[index + 1], newer = dates[index - 1];
+  return `<nav class="days" aria-label="ข่าวย้อนหลัง">
+${older ? `<a href="${hrefOf(older)}">วันก่อนหน้า</a>\n` : ""}${newer ? `<a href="${hrefOf(newer)}">วันถัดไป</a>\n` : ""}<select id="days" aria-label="เลือกวัน" autocomplete="off">
+${dates.map((date) => `<option value="${hrefOf(date)}"${date === current ? " selected" : ""}>${nameOf(date)}</option>`).join("\n")}
+</select>
+</nav>
+`;
+}
+
+export function renderPage(digest: Digest, dates: readonly string[] = [digest.date]): string {
   const day = new Date(`${digest.date}T12:00:00+07:00`);
   const weekday = format(day, { weekday: "long" });
   const fullDate = format(day, { day: "numeric", month: "long", year: "numeric" });
@@ -181,6 +198,10 @@ h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.5; }
 #restart { margin-left: .5rem; background: none; box-shadow: inset 0 0 0 2px #1c1e21; color: #1c1e21; }
 #listen[hidden], #restart[hidden], #listen-status:empty { display: none; }
 #listen-status { margin-top: .5rem; }
+.days { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin-top: .5rem; }
+.days a { display: inline-flex; align-items: center; min-height: 3rem; color: inherit; font-weight: 600; text-underline-offset: .2em; }
+.days select { min-height: 3rem; padding: 0 .75rem; border: 2px solid #1c1e21; border-radius: .75rem; background: transparent; color: #1c1e21; font: inherit; }
+.days option { background: #ffffff; }
 .here { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: .9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 #welcome { outline: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; background: var(--day); color: #1c1e21; }
 #welcome[open] { display: flex; flex-direction: column; }
@@ -201,17 +222,17 @@ h2 { font-size: 1.3125rem; font-weight: 700; line-height: 1.5; margin-bottom: .2
 .source a { color: inherit; text-underline-offset: .2em; }
 .source a:hover { color: var(--ink); }
 .reading { box-shadow: -.75rem 0 0 var(--page), -1rem 0 0 var(--day); }
-:is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+:is(a, button, select):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 </style>
 </head>
-<body>
+<body data-date="${digest.date}">
 <header class="day"><div>
 <h1>${weekday}</h1>
 <p>${fullDate}</p>
 <button id="listen" type="button" hidden>ฟังข่าว</button>
 <button id="restart" type="button" hidden>เริ่มใหม่</button>
 <p id="listen-status" role="status"></p>
-</div></header>
+${renderDays(digest.date, dates)}</div></header>
 <main>
 ${digest.summarized ? "" : '<p class="notice">วันนี้ยังไม่มีสรุปภาษาไทย ด้านล่างเป็นพาดหัวล่าสุดจากต้นฉบับ</p>\n'}${posts}
 </main>

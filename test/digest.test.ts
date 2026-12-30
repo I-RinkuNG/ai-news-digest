@@ -101,3 +101,13 @@ test("แปลงตัวย่อเป็นคำอ่าน", () => {
   assert.equal(toSpeech("OpenAI โต 10% ใน ธ.ค."), "โอเพนเอไอ โต 10 เปอร์เซ็นต์ ใน ธันวาคม");
   assert.equal(toSpeech("แอปMacบน iPhone 9 และ Machine"), "แอปแมคบน ไอโฟน 9 และ Machine");
 });
+
+test("ลิงก์ข่าวย้อนหลังไปถูกหน้า", () => {
+  const dates = ["2027-01-02", "2026-12-31", "2026-12-30"];
+  const page = (date: string, days?: string[]) => renderPage({ date, summarized: true, stories: { ai: [], dev: [], games: [], tech: [] } }, days);
+  assert.match(page("2027-01-02", dates), /<a href="days\/2026-12-31.html">วันก่อนหน้า<\/a>/);
+  assert.ok(!page("2027-01-02", dates).includes("วันถัดไป"));
+  assert.match(page("2026-12-31", dates), /<a href="..\/days\/2026-12-30.html">วันก่อนหน้า<\/a>\n<a href="..\/">วันถัดไป<\/a>/);
+  assert.ok(!page("2026-12-30", dates).includes("วันก่อนหน้า"));
+  assert.ok(!page("2026-12-30").includes('<nav class="days"'));
+});

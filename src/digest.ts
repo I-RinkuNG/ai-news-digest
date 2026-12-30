@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { askClaude, canAsk } from "./claude.ts";
 import { SOURCES, STORIES_PER_TOPIC, TOPICS } from "./config.ts";
 import { edit } from "./editor.ts";
@@ -6,6 +6,7 @@ import { fetchText, parseFeed } from "./feeds.ts";
 import type { Digest } from "./types.ts";
 
 const DATA_FILE = new URL("../data/latest.json", import.meta.url);
+const DAYS_DIR = new URL("../data/days/", import.meta.url);
 
 const now = new Date();
 const date = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(now);
@@ -51,4 +52,7 @@ if (summarized) {
 }
 
 const digest: Digest = { date, summarized, stories };
-await writeFile(DATA_FILE, JSON.stringify(digest, null, 2) + "\n");
+const json = JSON.stringify(digest, null, 2) + "\n";
+await mkdir(DAYS_DIR, { recursive: true });
+await writeFile(new URL(`${date}.json`, DAYS_DIR), json);
+await writeFile(DATA_FILE, json);
