@@ -21,6 +21,7 @@ ${story.summary === null ? "" : `<p class="summary" data-speech="${escapeHtml(to
 }
 
 /** อ่านทีละข่าวด้วยเสียงในเครื่อง จำข่าวที่ค้างไว้ในเครื่อง เปิดหน้าใหม่ก็ฟังต่อได้ */
+const REPO = "https://github.com/I-RinkuNG/ai-news-digest";
 const LISTEN_SCRIPT = `
 document.querySelector("#days")?.addEventListener("change", (event) => location.assign(event.target.value));
 const button = document.querySelector("#listen"), restart = document.querySelector("#restart"), status = document.querySelector("#listen-status");
@@ -53,7 +54,18 @@ if ("speechSynthesis" in window && posts.length) {
       current = i;
       start();
     });
-    post.append(here);
+    const report = document.createElement("a");
+    report.className = "here";
+    report.id = "report-" + i;
+    report.textContent = "แจ้งอ่านผิด";
+    report.setAttribute("aria-labelledby", report.id + " " + title.id);
+    report.target = "_blank";
+    report.rel = "noopener";
+    report.href = "${REPO}/issues/new?" + new URLSearchParams({ title: "อ่านผิด: " + title.textContent, body: "คำที่ผิด (ไม่ใส่ก็ได้): " });
+    const actions = document.createElement("p");
+    actions.className = "actions";
+    actions.append(here, report);
+    post.append(actions);
     return here;
   });
   let current = load(), session = 0, utterance = null, lock = null;
@@ -202,7 +214,9 @@ h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.5; }
 .days a { display: inline-flex; align-items: center; min-height: 3rem; color: inherit; font-weight: 600; text-underline-offset: .2em; }
 .days select { min-height: 3rem; padding: 0 .75rem; border: 2px solid #1c1e21; border-radius: .75rem; background: transparent; color: #1c1e21; font: inherit; }
 .days option { background: #ffffff; }
-.here { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: .9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.here { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: .9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+a.here { color: var(--soft); font-weight: 400; }
 #welcome { outline: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; background: var(--day); color: #1c1e21; }
 #welcome[open] { display: flex; flex-direction: column; }
 #welcome button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }

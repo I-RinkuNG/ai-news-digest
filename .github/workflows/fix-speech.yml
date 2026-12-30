@@ -1,0 +1,87 @@
+name: Fix pronunciation
+
+on:
+  issues:
+    types: [opened, reopened]
+
+# แต่ละรอบแก้ทุกเรื่องที่ค้าง รอบที่รออยู่จึงถูกแทนที่ได้
+concurrency:
+  group: fix-speech
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  fix:
+    # repo นี้เป็น public จึงรับเฉพาะเรื่องที่เจ้าของ repo แจ้ง
+    if: github.event.issue.user.login == github.repository_owner && github.actor == github.repository_owner && startsWith(github.event.issue.title, 'อ่านผิด')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+      pages: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - name: Collect reports
+        run: |
+          gh issue list --state open --author "$OWNER" --limit 20 --json number,title,body,comments > "$RUNNER_TEMP/all.json"
+          jq --arg owner "$OWNER" '[.[] | select(.title | startswith("อ่านผิด")) | .comments |= map(select(.author.login == $owner or .author.login == "github-actions"))]' "$RUNNER_TEMP/all.json" > "$RUNNER_TEMP/issues.json"
+      - name: Fix readings
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.358
+          node src/fix-speech.ts "$RUNNER_TEMP/issues.json" "$RUNNER_TEMP/replies.json"
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      - run: npm test
+      - name: Save readings
+        run: |
+          git add data/pronunciations.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "data: fix pronunciation"
+            git pull --rebase
+            git push
+          fi
+      - run: npm run render
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - name: Reply and close
+        run: |
+          jq -c '.[]' "$RUNNER_TEMP/replies.json" | while read -r reply; do
+            number=$(jq -r .number <<< "$reply")
+            jq -r .body <<< "$reply" | gh issue comment "$number" --body-file -
+            gh issue close "$number"
+          done
+      - name: Report failure
+        if: failure()
+        run: gh issue comment "$NUMBER" --body "แก้คำอ่านไม่สำเร็จ ลองกด Close แล้ว Reopen เพื่อเริ่มใหม่"
+        env:
+          NUMBER: ${{ github.event.issue.number }}
+
+  deploy:
+    needs: fix
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
