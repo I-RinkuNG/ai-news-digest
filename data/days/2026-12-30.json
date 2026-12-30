@@ -4,36 +4,17 @@
   "stories": {
     "ai": [
       {
-        "title": "Anthropic ขอโทษที่แอป Claude แอบเก็บข้อมูลเครื่องผู้ใช้",
-        "summary": "บริษัทบอกว่าทำเพื่อจับบัญชีปลอม กระทบไม่ถึง 10% ของบัญชีส่วนตัวและไม่ได้อ่านแชท ตอนนี้ปิดแล้วและกำลังลบข้อมูล อัปเดตแอปเพื่อเอาโค้ดออกได้เลย",
-        "publishedAt": "2026-12-28T23:14:19.000Z",
-        "sources": [
-          {
-            "name": "The Decoder",
-            "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/"
-          },
-          {
-            "name": "SiliconANGLE",
-            "url": "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/"
-          },
-          {
-            "name": "Engadget",
-            "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
-          },
-          {
-            "name": "Blognone",
-            "url": "https://www.blognone.com/node/152505"
-          }
-        ]
-      },
-      {
-        "title": "Google โดนแฮก โค้ด Gemini 4 สองรุ่นถูกขโมย",
-        "summary": "รุ่นที่โดนคือ Hydrogen กับ Carbon โดย Google ยังไม่บอกชัดว่า weight หลุดไปด้วยไหม แต่ยืนยันว่าไม่พบร่องรอยการเข้าถึงข้อมูลผู้ใช้",
+        "title": "Google โดนแฮก โค้ด Gemini 4 หลุดไปสองรุ่น",
+        "summary": "รุ่นที่โดนคือ Carbon กับ Hydrogen โดย Google ยังไม่บอกว่า weight หลุดไปด้วยไหม แต่ยืนยันว่าไม่พบการเข้าถึงข้อมูลลูกค้า",
         "publishedAt": "2026-12-29T17:13:18.000Z",
         "sources": [
           {
             "name": "The Decoder",
             "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/"
+          },
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/29/hackers-steal-code-of-googles-carbon-and-hydrogen-models/"
           },
           {
             "name": "Blognone",
@@ -42,25 +23,51 @@
         ]
       },
       {
-        "title": "OpenAI หันมาเน้นรายได้มากกว่ายอดผู้ใช้ ก่อนเข้า IPO",
-        "summary": "ตั้งเป้าเข้าตลาดครึ่งแรกของปี 2027 แต่นักลงทุนบางส่วนยังลังเล เพราะมีรายงานว่ารายได้ต่อปีแทบไม่ขยับจาก 5 หมื่นล้านดอลลาร์",
-        "publishedAt": "2026-12-29T03:32:20.000Z",
+        "title": "Anthropic ขอโทษที่ Claude แอบเก็บข้อมูลเครื่องผู้ใช้",
+        "summary": "ปิดระบบและกำลังลบข้อมูลแล้ว บริษัทบอกว่าทำเพื่อจับบัญชีปลอม กระทบผู้ใช้ Free ถึง Ultra ไม่ถึง 10% และไม่ได้อ่านแชท",
+        "publishedAt": "2026-12-29T02:24:24.000Z",
         "sources": [
           {
             "name": "The Decoder",
-            "url": "https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/"
+            "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/"
           },
           {
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152505"
+          }
+        ]
+      },
+      {
+        "title": "สภาสหรัฐฯ เรียก 5 ซีอีโอ AI ให้การ 9 ก.พ.",
+        "summary": "มี Musk, Altman, Zuckerberg, Pichai และ Amodei ฝั่งเดโมแครตที่เพิ่งได้คุมสภาอยากออกกฎคุม AI ที่บังคับใช้ได้จริง",
+        "publishedAt": "2026-12-29T18:23:59.000Z",
+        "sources": [
+          {
             "name": "SiliconANGLE",
-            "url": "https://siliconangle.com/2026/12/28/stalled-growth-and-soaring-costs-reportedly-threaten-openais-1t-ipo-plan/"
+            "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/"
+          },
+          {
+            "name": "Engadget",
+            "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/"
           }
         ]
       }
     ],
     "dev": [
       {
-        "title": "Codex Cloud ลองแอป iPhone และ iPad แบบสดๆ ได้แล้ว",
-        "summary": "สั่งแก้แล้วลองเล่นต่อได้เลยทั้งบนคอมและ iPhone ใช้ได้ในแพ็กเกจ Plus, Pro และ Business แต่ตอน build และติดตั้งจริงยังต้องมี Mac กับ Xcode",
+        "title": "เจอบั๊ก glibc อายุ 26 ปี ยึด root ได้บน Linux หลายค่าย",
+        "summary": "คนร้ายต้องมีบัญชีในเครื่องก่อน Ubuntu กับ Debian ออกแพตช์ให้หลายรุ่นแล้ว อัปเดตเสร็จควรรีบูตด้วย",
+        "publishedAt": "2026-12-29T22:28:07.000Z",
+        "sources": [
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/"
+          }
+        ]
+      },
+      {
+        "title": "Codex Cloud ลองเล่นแอป iPhone ที่กำลังทำได้สดๆ",
+        "summary": "สั่งแก้แล้วลองต่อได้เลยจากคอมหรือ iPhone ใช้ได้ในแพ็กเกจ Plus, Pro และ Business แต่ตอน build และติดตั้งจริงยังต้องมี Mac กับ Xcode",
         "publishedAt": "2026-12-29T04:10:16.000Z",
         "sources": [
           {
@@ -74,19 +81,8 @@
         ]
       },
       {
-        "title": "Ansible Galaxy โดนแฮก Red Hat ปิดระบบชั่วคราว",
-        "summary": "คาดว่าโดนเจาะตั้งแต่ 7 ธ.ค. และอาจมีโค้ดร้ายแฝงใน collection ใครโหลดมาใช้ช่วงนี้ควรเช็ก SHA-256 ก่อน",
-        "publishedAt": "2026-12-29T01:19:53.000Z",
-        "sources": [
-          {
-            "name": "SiliconANGLE",
-            "url": "https://siliconangle.com/2026/12/28/hackers-breach-ansible-galaxy-automation-workflow-registry/"
-          }
-        ]
-      },
-      {
         "title": "Lightpanda เบราว์เซอร์ headless สำหรับ AI ออก 1.0 แล้ว",
-        "summary": "ผู้พัฒนาเคลมว่าเร็วกว่า headless Chrome ราว 9 เท่าในเทสต์ของตัวเอง ต่อกับ Puppeteer และ Playwright ได้ แต่ยังรองรับไม่ครบ ควรลองกับงานจริงก่อน",
+        "summary": "ผู้พัฒนาเคลมว่าเร็วกว่า headless Chrome ราว 9 เท่า ต่อกับ Puppeteer และ Playwright ได้ แต่ยังรองรับไม่ครบ ควรลองกับงานตัวเองก่อน",
         "publishedAt": "2026-12-29T06:03:00.000Z",
         "sources": [
           {
@@ -98,19 +94,23 @@
     ],
     "games": [
       {
-        "title": "Sony แก้นโยบาย PlayStation ให้เอาข้อมูลเราไปพัฒนา AI ได้",
-        "summary": "ครอบคลุมถึงข้อความ เสียงแชท และคลิปเล่นเกม มีผลย้อนไปตั้งแต่ 29 ก.ย. และ PC Gamer หาทางกดปฏิเสธไม่เจอเลย",
+        "title": "Sony ขอใช้ข้อมูลผู้เล่น PlayStation ไปพัฒนา AI",
+        "summary": "ครอบคลุมถึงข้อความและเสียงแชท และยังไม่มีทางให้กดปฏิเสธ นโยบายมีผลตั้งแต่กันยายน แต่เพิ่งส่งอีเมลบอกช่วงปลายปี",
         "publishedAt": "2026-12-29T18:56:30.000Z",
         "sources": [
           {
             "name": "PC Gamer",
             "url": "https://www.pcgamer.com/software/ai/sony-updates-playstation-privacy-policy-allowing-it-to-develop-and-train-ai-on-users-data-with-no-way-to-opt-out/"
+          },
+          {
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152510"
           }
         ]
       },
       {
-        "title": "Brotato หยุดรับม็อดใหม่บน Steam หลังมัลแวร์ระบาด",
-        "summary": "บางม็อดแฝงไฟล์ .dll ที่แอบติดต่อเซิร์ฟเวอร์ภายนอก พอกลับมาเปิดอีกครั้ง ทีมพัฒนาจะตรวจทุกม็อดก่อนขึ้น",
+        "title": "Brotato ระงับ Steam Workshop หลังเจอม็อดแฝงมัลแวร์",
+        "summary": "ม็อดพวกนี้มีไฟล์ .dll ที่แอบติดต่อเซิร์ฟเวอร์ภายนอก ถ้า Workshop กลับมาเปิด ทีมพัฒนาจะตรวจม็อดเองก่อนทุกตัว",
         "publishedAt": "2026-12-29T09:34:52.000Z",
         "sources": [
           {
@@ -121,7 +121,7 @@
       },
       {
         "title": "แผ่น PS3 รุ่นเก่าเริ่มเปิดไม่ติด ทั้งที่แผ่นดูปกติ",
-        "summary": "ส่วนใหญ่เป็นแผ่นที่ผลิตก่อนปี 2010 และขึ้น error 80010514 นักสะสมคาดว่าส่วนเก็บคีย์บนแผ่นเสื่อมจากการผลิต แต่ยังเป็นแค่ข้อสันนิษฐาน",
+        "summary": "ส่วนใหญ่เป็นแผ่นที่ผลิตก่อนปี 2010 และขึ้นรหัส 80010514 นักสะสมคาดว่าส่วนเก็บกุญแจเข้ารหัสบนแผ่นเสื่อม แต่ยังไม่มีการยืนยัน",
         "publishedAt": "2026-12-29T16:45:00.000Z",
         "sources": [
           {
@@ -133,8 +133,8 @@
     ],
     "tech": [
       {
-        "title": "นักวิจัยเจาะกุญแจ RSA ของพาสปอร์ตจีนได้ 38 ชุด",
-        "summary": "ต้นเหตุคือใช้จำนวนเฉพาะซ้ำกัน เลยคำนวณหากุญแจลับได้ง่ายและเสี่ยงโดนปลอมข้อมูลในชิป ICAO เพิกถอนกุญแจแล้ว แต่อาจต้องออกเล่มใหม่",
+        "title": "กุญแจ RSA ของพาสปอร์ตจีนมีช่องโหว่ เสี่ยงโดนปลอมชิป",
+        "summary": "นักวิจัยเจอ 38 ชุดที่ใช้จำนวนเฉพาะซ้ำกัน เลยคำนวณหากุญแจลับได้ ตอนนี้ ICAO เพิกถอนกุญแจแล้ว แต่อาจต้องออกพาสปอร์ตใหม่",
         "publishedAt": "2026-12-28T17:26:07.000Z",
         "sources": [
           {
@@ -144,28 +144,24 @@
         ]
       },
       {
-        "title": "สิงคโปร์ตั้งข้อหา Megaspeed ส่งเซิร์ฟเวอร์ Nvidia ผิดกฎหมาย",
-        "summary": "คดีนี้มีเซิร์ฟเวอร์ 576 เครื่อง มูลค่าราว 160 ล้านดอลลาร์ อัยการกล่าวหาว่าได้มาด้วยเงินผิดกฎหมาย แล้วส่งต่อให้บริษัท Superphi",
-        "publishedAt": "2026-12-28T23:30:45.000Z",
+        "title": "Moore Threads จากจีนเปิดตัวการ์ดจอ S180 แรม 96GB",
+        "summary": "บริษัทวางให้ใช้ได้ทั้งเล่นเกมและรัน AI ในเครื่อง สเปกบนกระดาษใกล้เคียง RTX 5080 แต่ยังต้องรอผลทดสอบจากคนนอก",
+        "publishedAt": "2026-12-29T19:59:46.000Z",
         "sources": [
           {
-            "name": "SiliconANGLE",
-            "url": "https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/"
-          },
-          {
-            "name": "Blognone",
-            "url": "https://www.blognone.com/node/152506"
+            "name": "Tom's Hardware",
+            "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
           }
         ]
       },
       {
-        "title": "Maybank สิงคโปร์โดนแฮก เงินลูกค้า 138 คนถูกโอนออก",
-        "summary": "เสียหายราว 6 ล้านบาท และคนร้ายเข้าถึงข้อมูลบัญชีได้ 1,160 ราย ตอนนี้เว็บปิดอยู่ ส่วนแอปมือถือยังใช้ได้แต่ลดวงเงินต่อวัน",
-        "publishedAt": "2026-12-28T06:27:26.000Z",
+        "title": "สิงคโปร์ตั้งข้อหา Megaspeed ลอบส่งเซิร์ฟเวอร์ชิป NVIDIA",
+        "summary": "ล็อตนี้มี 576 เครื่อง มูลค่าราว 162 ล้านดอลลาร์ ตำรวจตั้งข้อหาไปแล้ว 5 คนกับ 7 บริษัท และยังสอบสวนต่อ",
+        "publishedAt": "2026-12-29T02:42:23.000Z",
         "sources": [
           {
             "name": "Blognone",
-            "url": "https://www.blognone.com/node/152500"
+            "url": "https://www.blognone.com/node/152506"
           }
         ]
       }
