@@ -1,9 +1,6 @@
 name: Daily digest
 
 on:
-  schedule:
-    - cron: "43 22 * * *" # 05:43 เวลาไทย
-    - cron: "32 1 30 12 *" # ทดสอบ schedule ครั้งเดียว ลบออกหลังทดสอบ
   workflow_dispatch:
   push:
     branches: [main]
