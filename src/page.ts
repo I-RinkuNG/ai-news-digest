@@ -39,11 +39,31 @@ if ("speechSynthesis" in window && posts.length) {
       else localStorage.removeItem(KEY);
     } catch {}
   };
+  const hereButtons = posts.map((post, i) => {
+    const here = document.createElement("button");
+    here.type = "button";
+    here.className = "here";
+    const title = post.querySelector("h2");
+    title.id = "story-" + i;
+    here.id = "here-" + i;
+    here.setAttribute("aria-labelledby", here.id + " " + title.id);
+    here.addEventListener("click", () => {
+      if (utterance && current === i) return stop();
+      current = i;
+      start();
+    });
+    post.append(here);
+    return here;
+  });
   let current = load(), session = 0, utterance = null, lock = null;
   const show = (playing) => {
     button.textContent = playing ? "หยุดฟัง" : current ? "ฟังต่อ" : "ฟังข่าว";
     restart.hidden = playing || !current;
-    posts.forEach((post, i) => post.classList.toggle("reading", playing && i === current));
+    posts.forEach((post, i) => {
+      const reading = playing && i === current;
+      post.classList.toggle("reading", reading);
+      hereButtons[i].textContent = reading ? "หยุดฟัง" : "ฟังจากข่าวนี้";
+    });
   };
   const stop = (message = "") => {
     session++;
@@ -102,8 +122,23 @@ if ("speechSynthesis" in window && posts.length) {
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && utterance && !speechSynthesis.speaking) stop();
   });
+  // เบราว์เซอร์ไม่ให้เล่นเสียงเองจนกว่าจะแตะหน้าเว็บ ลิงก์ #listen จากวิดเจ็ตจึงให้แตะตรงไหนก็ได้
+  const welcome = document.querySelector("#welcome");
+  const greet = () => {
+    if (location.hash !== "#listen" || utterance) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    document.querySelector("#welcome-title").textContent = titleOf(posts[current]);
+    if (!welcome.open) welcome.showModal();
+  };
+  document.querySelector("#welcome-listen").addEventListener("click", () => {
+    welcome.close();
+    start();
+  });
+  document.querySelector("#welcome-read").addEventListener("click", () => welcome.close());
+  addEventListener("hashchange", greet);
   show(false);
   button.hidden = false;
+  greet();
 }
 `;
 
@@ -145,6 +180,14 @@ h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.5; }
 #restart { margin-left: .5rem; background: none; box-shadow: inset 0 0 0 2px #1c1e21; color: #1c1e21; }
 #listen[hidden], #restart[hidden], #listen-status:empty { display: none; }
 #listen-status { margin-top: .5rem; }
+.here { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: .9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+#welcome { outline: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; background: var(--day); color: #1c1e21; }
+#welcome[open] { display: flex; flex-direction: column; }
+#welcome button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+#welcome-listen { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .75rem; padding: 1.5rem; }
+#welcome strong { font-size: 2.25rem; line-height: 1.5; }
+#welcome-title { max-width: 24rem; }
+#welcome-read { min-height: 4rem; padding-bottom: 1rem; text-decoration: underline; text-underline-offset: .2em; }
 main { padding-block: 0 3rem; }
 .notice { padding-top: 1.5rem; }
 article { padding: 1.375rem 0; }
@@ -170,6 +213,10 @@ h2 { font-size: 1.3125rem; font-weight: 700; line-height: 1.5; margin-bottom: .2
 <main>
 ${digest.summarized ? "" : '<p class="notice">วันนี้ยังไม่มีสรุปภาษาไทย ด้านล่างเป็นพาดหัวล่าสุดจากต้นฉบับ</p>\n'}${posts}
 </main>
+<dialog id="welcome" tabindex="-1" autofocus aria-label="ฟังข่าว">
+<button id="welcome-listen" type="button"><strong>แตะเพื่อฟัง</strong><span id="welcome-title"></span></button>
+<button id="welcome-read" type="button">อ่านเอง</button>
+</dialog>
 <script>${LISTEN_SCRIPT}</script>
 </body>
 </html>
