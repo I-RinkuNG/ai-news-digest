@@ -1,4 +1,5 @@
 import { TOPICS } from "./config.ts";
+import { toSpeech } from "./speech.ts";
 import type { Digest, Story } from "./types.ts";
 
 /** สีประจำวันแบบไทย เริ่มจากวันอาทิตย์ */
@@ -14,19 +15,34 @@ function renderPost(story: Story, topic: string): string {
   const links = story.sources.map((source) => `<a href="${escapeHtml(source.url)}">${escapeHtml(source.name)}</a>`).join(", ");
   return `<article>
 <p class="topic">${topic}</p>
-<h2${story.summary === null ? ' lang="en"' : ""}>${escapeHtml(story.title)}</h2>
-${story.summary === null ? "" : `<p class="summary">${escapeHtml(story.summary)}</p>\n`}<p class="source">อ่านต่อที่ ${links}</p>
+<h2${story.summary === null ? ' lang="en"' : ` data-speech="${escapeHtml(toSpeech(story.title))}"`}>${escapeHtml(story.title)}</h2>
+${story.summary === null ? "" : `<p class="summary" data-speech="${escapeHtml(toSpeech(story.summary))}">${escapeHtml(story.summary)}</p>\n`}<p class="source">อ่านต่อที่ ${links}</p>
 </article>`;
 }
 
-/** อ่านทีละข่าวด้วยเสียงในเครื่อง หยุดแล้วกดใหม่จะเริ่มจากข่าวที่ค้างไว้ */
+/** อ่านทีละข่าวด้วยเสียงในเครื่อง จำข่าวที่ค้างไว้ในเครื่อง เปิดหน้าใหม่ก็ฟังต่อได้ */
 const LISTEN_SCRIPT = `
-const button = document.querySelector("#listen"), status = document.querySelector("#listen-status");
+const button = document.querySelector("#listen"), restart = document.querySelector("#restart"), status = document.querySelector("#listen-status");
 const posts = [...document.querySelectorAll("article")];
 if ("speechSynthesis" in window && posts.length) {
-  let current = 0, session = 0, utterance = null, lock = null;
+  const KEY = "listen-position", titleOf = (post) => post.querySelector("h2").textContent;
+  const load = () => {
+    try {
+      return Math.max(0, posts.findIndex((post) => titleOf(post) === localStorage.getItem(KEY)));
+    } catch {
+      return 0;
+    }
+  };
+  const save = () => {
+    try {
+      if (current > 0 && current < posts.length) localStorage.setItem(KEY, titleOf(posts[current]));
+      else localStorage.removeItem(KEY);
+    } catch {}
+  };
+  let current = load(), session = 0, utterance = null, lock = null;
   const show = (playing) => {
     button.textContent = playing ? "หยุดฟัง" : current ? "ฟังต่อ" : "ฟังข่าว";
+    restart.hidden = playing || !current;
     posts.forEach((post, i) => post.classList.toggle("reading", playing && i === current));
   };
   const stop = (message = "") => {
@@ -47,6 +63,7 @@ if ("speechSynthesis" in window && posts.length) {
   };
   const read = (id) => {
     if (id !== session) return;
+    save();
     if (current >= posts.length) {
       current = 0;
       return stop();
@@ -61,7 +78,7 @@ if ("speechSynthesis" in window && posts.length) {
         current++;
         return read(id);
       }
-      utterance = new SpeechSynthesisUtterance(part.textContent);
+      utterance = new SpeechSynthesisUtterance(part.dataset.speech ?? part.textContent);
       utterance.lang = part.lang || "th-TH";
       utterance.onend = next;
       utterance.onerror = () => id === session && stop("อ่านออกเสียงไม่ได้ ลองเช็กว่าเครื่องมีเสียงภาษาไทยหรือยัง");
@@ -69,15 +86,23 @@ if ("speechSynthesis" in window && posts.length) {
     };
     next();
   };
-  button.addEventListener("click", () => {
-    if (utterance) return stop();
+  const start = () => {
     speechSynthesis.cancel();
     status.textContent = "";
     const id = ++session;
     read(id);
     keepAwake(id);
+  };
+  button.addEventListener("click", () => (utterance ? stop() : start()));
+  restart.addEventListener("click", () => {
+    current = 0;
+    start();
   });
   addEventListener("pagehide", () => stop());
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && utterance && !speechSynthesis.speaking) stop();
+  });
+  show(false);
   button.hidden = false;
 }
 `;
@@ -116,8 +141,9 @@ body { background: var(--page); color: var(--ink); font: 1.125rem/1.65 "Noto San
 .day { background: var(--day); color: #1c1e21; }
 .day div, main { max-width: 38rem; margin: auto; padding: 1rem 1.25rem; }
 h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.5; }
-#listen { margin-top: .75rem; min-height: 3rem; padding: .5rem 1.5rem; border: 0; border-radius: 999px; background: #1c1e21; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer; }
-#listen[hidden], #listen-status:empty { display: none; }
+#listen, #restart { margin-top: .75rem; min-height: 3rem; padding: .5rem 1.5rem; border: 0; border-radius: 999px; background: #1c1e21; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer; }
+#restart { margin-left: .5rem; background: none; box-shadow: inset 0 0 0 2px #1c1e21; color: #1c1e21; }
+#listen[hidden], #restart[hidden], #listen-status:empty { display: none; }
 #listen-status { margin-top: .5rem; }
 main { padding-block: 0 3rem; }
 .notice { padding-top: 1.5rem; }
@@ -138,6 +164,7 @@ h2 { font-size: 1.3125rem; font-weight: 700; line-height: 1.5; margin-bottom: .2
 <h1>${weekday}</h1>
 <p>${fullDate}</p>
 <button id="listen" type="button" hidden>ฟังข่าว</button>
+<button id="restart" type="button" hidden>เริ่มใหม่</button>
 <p id="listen-status" role="status"></p>
 </div></header>
 <main>
