@@ -88,7 +88,8 @@ test("หน้าเว็บ escape ข้อความและใช้ว
     stories: { ai: [{ title: "<script>", summary: "<b>", publishedAt: now.toISOString(), sources: [{ name: "S", url: "https://e.com/?a=1&b=2" }] }], dev: [], games: [], tech: [] },
   };
   const html = renderPage(digest);
-  assert.ok(!html.includes("<script>") && !html.includes("<b>"));
+  assert.ok(html.includes("<h2>&#60;script&#62;</h2>") && html.includes('<p class="summary">&#60;b&#62;</p>'));
+  assert.equal(html.split("<script>").length, 2, "มีแค่ script ของปุ่มฟังข่าว");
   assert.match(html, /<h1>วันพุธ<\/h1>/);
   assert.match(html, /30 ธันวาคม 2569/);
   assert.match(html, /--day: #6ccb7f/);

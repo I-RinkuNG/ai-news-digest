@@ -15,9 +15,72 @@ function renderPost(story: Story, topic: string): string {
   return `<article>
 <p class="topic">${topic}</p>
 <h2${story.summary === null ? ' lang="en"' : ""}>${escapeHtml(story.title)}</h2>
-${story.summary === null ? "" : `<p>${escapeHtml(story.summary)}</p>\n`}<p class="source">อ่านต่อที่ ${links}</p>
+${story.summary === null ? "" : `<p class="summary">${escapeHtml(story.summary)}</p>\n`}<p class="source">อ่านต่อที่ ${links}</p>
 </article>`;
 }
+
+/** อ่านทีละข่าวด้วยเสียงในเครื่อง หยุดแล้วกดใหม่จะเริ่มจากข่าวที่ค้างไว้ */
+const LISTEN_SCRIPT = `
+const button = document.querySelector("#listen"), status = document.querySelector("#listen-status");
+const posts = [...document.querySelectorAll("article")];
+if ("speechSynthesis" in window && posts.length) {
+  let current = 0, session = 0, utterance = null, lock = null;
+  const show = (playing) => {
+    button.textContent = playing ? "หยุดฟัง" : current ? "ฟังต่อ" : "ฟังข่าว";
+    posts.forEach((post, i) => post.classList.toggle("reading", playing && i === current));
+  };
+  const stop = (message = "") => {
+    session++;
+    utterance = null;
+    speechSynthesis.cancel();
+    lock?.release().catch(() => {});
+    lock = null;
+    status.textContent = message;
+    show(false);
+  };
+  const keepAwake = async (id) => {
+    try {
+      const next = await navigator.wakeLock?.request("screen");
+      if (id === session) lock = next ?? null;
+      else await next?.release();
+    } catch {}
+  };
+  const read = (id) => {
+    if (id !== session) return;
+    if (current >= posts.length) {
+      current = 0;
+      return stop();
+    }
+    show(true);
+    posts[current].scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const parts = [...posts[current].querySelectorAll("h2, .summary")];
+    const next = () => {
+      if (id !== session) return;
+      const part = parts.shift();
+      if (!part) {
+        current++;
+        return read(id);
+      }
+      utterance = new SpeechSynthesisUtterance(part.textContent);
+      utterance.lang = part.lang || "th-TH";
+      utterance.onend = next;
+      utterance.onerror = () => id === session && stop("อ่านออกเสียงไม่ได้ ลองเช็กว่าเครื่องมีเสียงภาษาไทยหรือยัง");
+      speechSynthesis.speak(utterance);
+    };
+    next();
+  };
+  button.addEventListener("click", () => {
+    if (utterance) return stop();
+    speechSynthesis.cancel();
+    status.textContent = "";
+    const id = ++session;
+    read(id);
+    keepAwake(id);
+  });
+  addEventListener("pagehide", () => stop());
+  button.hidden = false;
+}
+`;
 
 export function renderPage(digest: Digest): string {
   const day = new Date(`${digest.date}T12:00:00+07:00`);
@@ -53,6 +116,9 @@ body { background: var(--page); color: var(--ink); font: 1.125rem/1.65 "Noto San
 .day { background: var(--day); color: #1c1e21; }
 .day div, main { max-width: 38rem; margin: auto; padding: 1rem 1.25rem; }
 h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.5; }
+#listen { margin-top: .75rem; min-height: 3rem; padding: .5rem 1.5rem; border: 0; border-radius: 999px; background: #1c1e21; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer; }
+#listen[hidden], #listen-status:empty { display: none; }
+#listen-status { margin-top: .5rem; }
 main { padding-block: 0 3rem; }
 .notice { padding-top: 1.5rem; }
 article { padding: 1.375rem 0; }
@@ -63,17 +129,21 @@ h2 { font-size: 1.3125rem; font-weight: 700; line-height: 1.5; margin-bottom: .2
 .source { margin-top: .5rem; }
 .source a { color: inherit; text-underline-offset: .2em; }
 .source a:hover { color: var(--ink); }
-a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.reading { box-shadow: -.75rem 0 0 var(--page), -1rem 0 0 var(--day); }
+:is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 </style>
 </head>
 <body>
 <header class="day"><div>
 <h1>${weekday}</h1>
 <p>${fullDate}</p>
+<button id="listen" type="button" hidden>ฟังข่าว</button>
+<p id="listen-status" role="status"></p>
 </div></header>
 <main>
 ${digest.summarized ? "" : '<p class="notice">วันนี้ยังไม่มีสรุปภาษาไทย ด้านล่างเป็นพาดหัวล่าสุดจากต้นฉบับ</p>\n'}${posts}
 </main>
+<script>${LISTEN_SCRIPT}</script>
 </body>
 </html>
 `;
