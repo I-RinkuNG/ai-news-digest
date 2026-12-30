@@ -129,6 +129,7 @@ if ("speechSynthesis" in window && posts.length) {
     history.replaceState(null, "", location.pathname + location.search);
     document.querySelector("#welcome-title").textContent = titleOf(posts[current]);
     if (!welcome.open) welcome.showModal();
+    welcome.focus();
   };
   document.querySelector("#welcome-listen").addEventListener("click", () => {
     welcome.close();
@@ -185,6 +186,7 @@ h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.5; }
 #welcome[open] { display: flex; flex-direction: column; }
 #welcome button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 #welcome-listen { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .75rem; padding: 1.5rem; }
+#welcome button:focus-visible { outline-offset: -.5rem; }
 #welcome strong { font-size: 2.25rem; line-height: 1.5; }
 #welcome-title { max-width: 24rem; }
 #welcome-read { min-height: 4rem; padding-bottom: 1rem; text-decoration: underline; text-underline-offset: .2em; }
@@ -213,7 +215,7 @@ h2 { font-size: 1.3125rem; font-weight: 700; line-height: 1.5; margin-bottom: .2
 <main>
 ${digest.summarized ? "" : '<p class="notice">วันนี้ยังไม่มีสรุปภาษาไทย ด้านล่างเป็นพาดหัวล่าสุดจากต้นฉบับ</p>\n'}${posts}
 </main>
-<dialog id="welcome" tabindex="-1" autofocus aria-label="ฟังข่าว">
+<dialog id="welcome" tabindex="-1" aria-label="ฟังข่าว">
 <button id="welcome-listen" type="button"><strong>แตะเพื่อฟัง</strong><span id="welcome-title"></span></button>
 <button id="welcome-read" type="button">อ่านเอง</button>
 </dialog>
