@@ -3,6 +3,7 @@ import { test } from "node:test";
 import type { Ask } from "../src/claude.ts";
 import { articleText, parseFeed, toPlainText } from "../src/feeds.ts";
 import { renderPage } from "../src/page.ts";
+import { fixSpeech, type Issue } from "../src/fix-speech.ts";
 import { toSpeech } from "../src/speech.ts";
 import { SOURCES } from "../src/config.ts";
 import { type Candidate, edit, rank } from "../src/editor.ts";
@@ -97,9 +98,9 @@ test("หน้าเว็บ escape ข้อความและใช้ว
 });
 
 test("แปลงตัวย่อเป็นคำอ่าน", () => {
-  assert.equal(toSpeech("AI เจาะ RSA และ SHA-256 บน PS3"), "เอไอ เจาะ อาร์เอสเอ และ เอสเอชเอ 256 บน พีเอส 3");
-  assert.equal(toSpeech("OpenAI โต 10% ใน ธ.ค."), "โอเพนเอไอ โต 10 เปอร์เซ็นต์ ใน ธันวาคม");
-  assert.equal(toSpeech("แอปMacบน iPhone 9 และ Machine"), "แอปแมคบน ไอโฟน 9 และ Machine");
+  assert.equal(toSpeech("AI เจาะ RSA และ SHA-256 บน PS3", { Claude: "คล็อด" }), "เอไอ เจาะ อาร์เอสเอ และ เอสเอชเอ 256 บน พีเอส 3");
+  assert.equal(toSpeech("OpenAI โต 10% ใน ธ.ค.", { OpenAI: "โอเพนเอไอ" }), "โอเพนเอไอ โต 10 เปอร์เซ็นต์ ใน ธันวาคม");
+  assert.equal(toSpeech("แอปMacบน iPhone 9 และ Machine", { Mac: "แมค", iPhone: "ไอโฟน" }), "แอปแมคบน ไอโฟน 9 และ Machine");
 });
 
 test("ลิงก์ข่าวย้อนหลังไปถูกหน้า", () => {
@@ -110,4 +111,17 @@ test("ลิงก์ข่าวย้อนหลังไปถูกหน�
   assert.match(page("2026-12-31", dates), /<a href="..\/days\/2026-12-30.html">วันก่อนหน้า<\/a>\n<a href="..\/">วันถัดไป<\/a>/);
   assert.ok(!page("2026-12-30", dates).includes("วันก่อนหน้า"));
   assert.ok(!page("2026-12-30").includes('<nav class="days"'));
+});
+
+test("แก้คำอ่านเฉพาะคำที่อยู่ในข่าวและเป็นอักษรไทย", async () => {
+  const issue = (number: number, title: string): Issue => ({ number, title: `อ่านผิด: ${title}`, body: "", comments: [] });
+  const stories = new Map([["Zed ออกรุ่นใหม่", "Zed ออกรุ่นใหม่\nเร็วกว่า C++ เดิม"]]);
+  const answer = { issues: [{ number: 1, fixes: [
+    { word: "Zed", reading: "เซด" }, { word: "C++", reading: "ซีพลัสพลัส" }, { word: "Claude", reading: "คลาวด์" }, { word: "ออก", reading: "<script>" },
+  ] }] };
+  const { words, replies } = await fixSpeech([issue(1, "Zed ออกรุ่นใหม่"), issue(2, "อื่น")], stories, { Claude: "คล็อด" }, fakeAsk(answer));
+  assert.deepEqual(words, { Claude: "คล็อด", Zed: "เซด", "C++": "ซีพลัสพลัส" });
+  assert.match(replies[0]!.body, /Zed → เซด/);
+  assert.match(replies[1]!.body, /ยังไม่รู้/);
+  assert.equal(toSpeech("Zed กับ C++", words), "เซด กับ ซีพลัสพลัส");
 });

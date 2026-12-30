@@ -3,6 +3,7 @@
     "target": "es2024",
     "module": "nodenext",
     "types": ["node"],
+    "resolveJsonModule": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noEmit": true,
