@@ -3,6 +3,7 @@ import { test } from "node:test";
 import type { Ask } from "../src/claude.ts";
 import { articleText, parseFeed, toPlainText } from "../src/feeds.ts";
 import { renderPage } from "../src/page.ts";
+import { toSpeech } from "../src/speech.ts";
 import { SOURCES } from "../src/config.ts";
 import { type Candidate, edit, rank } from "../src/editor.ts";
 import type { Article, Digest } from "../src/types.ts";
@@ -88,9 +89,15 @@ test("หน้าเว็บ escape ข้อความและใช้ว
     stories: { ai: [{ title: "<script>", summary: "<b>", publishedAt: now.toISOString(), sources: [{ name: "S", url: "https://e.com/?a=1&b=2" }] }], dev: [], games: [], tech: [] },
   };
   const html = renderPage(digest);
-  assert.ok(html.includes("<h2>&#60;script&#62;</h2>") && html.includes('<p class="summary">&#60;b&#62;</p>'));
+  assert.ok(html.includes('<h2 data-speech="&#60;script&#62;">&#60;script&#62;</h2>') && html.includes('<p class="summary" data-speech="&#60;b&#62;">&#60;b&#62;</p>'));
   assert.equal(html.split("<script>").length, 2, "มีแค่ script ของปุ่มฟังข่าว");
   assert.match(html, /<h1>วันพุธ<\/h1>/);
   assert.match(html, /30 ธันวาคม 2569/);
   assert.match(html, /--day: #6ccb7f/);
+});
+
+test("แปลงตัวย่อเป็นคำอ่าน", () => {
+  assert.equal(toSpeech("AI เจาะ RSA และ SHA-256 บน PS3"), "เอไอ เจาะ อาร์เอสเอ และ เอสเอชเอ 256 บน พีเอส 3");
+  assert.equal(toSpeech("OpenAI โต 10% ใน ธ.ค."), "โอเพนเอไอ โต 10 เปอร์เซ็นต์ ใน ธันวาคม");
+  assert.equal(toSpeech("แอปMacบน iPhone 9 และ Machine"), "แอปแมคบน ไอโฟน 9 และ Machine");
 });
