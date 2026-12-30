@@ -5,6 +5,7 @@ const WORDS: Record<string, string> = {
   iPhone: "ไอโฟน", iPad: "ไอแพด", iOS: "ไอโอเอส", macOS: "แมคโอเอส", Mac: "แมค", Xcode: "เอ็กซ์โค้ด", Android: "แอนดรอยด์", Galaxy: "กาแล็กซี", Pixel: "พิกเซล", Windows: "วินโดวส์", Linux: "ลินุกซ์",
   PlayStation: "เพลย์สเตชัน", Xbox: "เอ็กซ์บ็อกซ์", Steam: "สตีม", Switch: "สวิตช์",
   Chrome: "โครม", YouTube: "ยูทูบ", Facebook: "เฟซบุ๊ก", TikTok: "ติ๊กต็อก", GitHub: "กิตฮับ", JavaScript: "จาวาสคริปต์", TypeScript: "ไทป์สคริปต์", Python: "ไพทอน", Playwright: "เพลย์ไรต์", Puppeteer: "พัพเพตเทียร์", "Red Hat": "เรดแฮต",
+  "ม็อด": "ม้อด", Brotato: "โบรเทโท", Megaspeed: "เมกะสปีด", Maybank: "เมย์แบงก์",
   dll: "ดีแอลแอล", npm: "เอ็นพีเอ็ม", NASA: "นาซา", RAM: "แรม", ROM: "รอม", GB: "กิกะไบต์", TB: "เทระไบต์", MB: "เมกะไบต์",
 };
 

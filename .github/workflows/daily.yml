@@ -41,7 +41,7 @@ jobs:
       - name: Save digest
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'
         run: |
-          git add data/latest.json
+          git add data/latest.json data/days
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
