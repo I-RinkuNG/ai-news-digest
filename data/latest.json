@@ -1,155 +1,163 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "summarized": true,
   "stories": {
     "ai": [
       {
-        "title": "Google โดนเจาะระบบทดสอบ โค้ด Gemini 4 ถูกขโมย",
-        "summary": "Google ไม่พบว่าข้อมูลผู้ใช้หลุด แต่ยังไม่บอกว่า model weights โดนไปด้วยไหม ส่วน Anthropic มีรายงานว่าเจอความพยายามคล้ายกันแต่กันไว้ได้",
-        "publishedAt": "2026-12-30T02:49:47.000Z",
+        "title": "Anthropic โดนแฮกเกอร์ลองเจาะเหมือน Google แต่รอดมาได้",
+        "summary": "CEO ยอมรับว่ามีเรื่องโชคช่วยด้วย ปีหน้าเลยยกความปลอดภัยเป็นเรื่องสำคัญสุด และย้ายคนเก่งไปช่วยเพิ่ม",
+        "publishedAt": "2026-12-31T04:16:19.000Z",
         "sources": [
           {
             "name": "The Decoder",
-            "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/"
-          },
-          {
-            "name": "Techsauce",
-            "url": "https://techsauce.co/ai/google-gemini-4-testing-environment-breach"
+            "url": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/"
           },
           {
             "name": "SiliconANGLE",
-            "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/"
-          }
-        ]
-      },
-      {
-        "title": "NYT เผย SpaceX แอบใช้คำตอบ Claude เทรน Grok",
-        "summary": "ทำมานานกว่าปีทั้งที่ผิดเงื่อนไข พอโดนบล็อกก็เลี่ยงไปใช้บัญชีส่วนตัว ล่าสุดทีมเทรน Grok ถูกตัดสิทธิ์ใช้ Claude ถาวรแล้ว",
-        "publishedAt": "2026-12-30T17:35:15.000Z",
-        "sources": [
-          {
-            "name": "The Decoder",
-            "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/"
+            "url": "https://siliconangle.com/2026/12/31/anthropic-pledges-to-make-cybersecurity-top-priority-in-2027-following-ai-lab-breaches/"
           },
           {
-            "name": "Engadget",
-            "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/"
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152516"
           }
         ]
       },
       {
-        "title": "Claude Opus 5.6 เก็บข้อมูลลูกค้าองค์กร 30 วัน",
-        "summary": "บริษัทที่มีสัญญา Zero Data Retention ก็โดนด้วย ทั้งผ่าน API และ Claude Code ถ้าไม่อยากให้เก็บ ยังขอยกเว้นบางกรณีหรือใช้ Opus 5.5 ได้",
-        "publishedAt": "2026-12-30T11:21:33.000Z",
+        "title": "ผู้ใช้ Claude ฟ้อง Anthropic ปมแอบเก็บข้อมูลเครื่อง",
+        "summary": "Claude Desktop มีโค้ดที่เก็บข้อมูลเครื่องและการใช้งานได้โดยไม่ขอก่อน Anthropic บอกว่าเป็นการทดสอบกันโกง กระทบไม่ถึง 10% ของบัญชี และถอดออกแล้ว",
+        "publishedAt": "2026-12-31T17:32:23.000Z",
         "sources": [
           {
-            "name": "The Decoder",
-            "url": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/"
+            "name": "Tom's Hardware",
+            "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/claude-users-sue-anthropic-over-hidden-umber-finch-scanning-software-that-functioned-as-spyware-proposed-classes-cover-free-pro-max-and-ultra-accounts-checked-between-december-15-and-27"
+          }
+        ]
+      },
+      {
+        "title": "SpaceXSI เปิดเบต้า Grok 5 เน้นงานโค้ดและวิศวกรรม",
+        "summary": "Artificial Analysis ให้ 60 คะแนน ยังตาม Claude Opus 5.6 ที่ได้ 65 แต่บริษัทเคลมว่างานโค้ดถูกกว่ามาก ตกงานละ $4.27 เทียบกับ $15.62",
+        "publishedAt": "2026-12-31T22:35:14.000Z",
+        "sources": [
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/"
           }
         ]
       }
     ],
     "dev": [
       {
-        "title": "Parcel 3 alpha มาแล้ว เขียนใหม่ด้วย Rust ทั้งตัว",
-        "summary": "ทีมงานเคลมว่า cold build เร็วขึ้นสูงสุด 100 เท่า และไม่ต้องใช้ Node.js แต่จะไม่รัน Babel หรือ PostCSS ให้เองแล้ว ใครใช้อยู่ต้องตั้งค่าเพิ่ม",
-        "publishedAt": "2026-12-30T07:52:00.000Z",
+        "title": "สหรัฐฯ เปิดรายชื่อการเข้ารหัสที่ควรรีบเลิกใช้ มี P-256 ด้วย",
+        "summary": "Chrome, Edge และ Firefox จะเลิกเชื่อถือ CA ที่ใช้ P-256 วันที่ 15 มี.ค. 2027 ถ้ายังย้ายไป PQC ไม่ได้ ใช้ P-384 หรือ P-521 ไปก่อน",
+        "publishedAt": "2026-12-31T05:06:21.000Z",
         "sources": [
           {
-            "name": "InfoQ",
-            "url": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+            "name": "The Decoder",
+            "url": "https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first/"
+          },
+          {
+            "name": "Engadget",
+            "url": "https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/"
+          },
+          {
+            "name": "Tom's Hardware",
+            "url": "https://www.tomshardware.com/tech-industry/cyber-security/nsa-cisa-and-nist-confirm-ai-discovered-weaknesses-in-public-key-cryptography-us-government-urges-immediate-mitigation-as-chrome-and-firefox-prepare-to-drop-p-256-certificates-by-march-2027"
+          },
+          {
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152518"
           }
         ]
       },
       {
-        "title": "Ladybird เบราว์เซอร์เอนจินใหม่ ลง Windows แล้ว",
-        "summary": "ยังเป็น alpha ใช้ได้บน Windows 10 ขึ้นไปแบบ x64 บั๊กน่าจะเยอะกว่าฝั่ง Mac กับ Linux และทีมงานยังไม่รับประกันความปลอดภัย",
-        "publishedAt": "2026-12-30T22:50:38.000Z",
-        "sources": [
-          {
-            "name": "SiliconANGLE",
-            "url": "https://siliconangle.com/2026/12/30/ladybird-brings-its-from-scratch-browser-engine-to-windows-in-first-alpha/"
-          }
-        ]
-      },
-      {
-        "title": "Microsoft เผย Windows Photos ใหม่ใช้ AI เขียนเป็นหลัก",
-        "summary": "ส่วนที่ AI เขียนคือ frontend ช่วงแรกเจอบั๊กเดิมโผล่ซ้ำแม้แก้ไปแล้ว ทีมเลยต้องเขียนสเปกให้ชัด ทดสอบให้ละเอียด และทำ skill ให้ agent 30 รายการ",
-        "publishedAt": "2026-12-29T12:43:06.000Z",
+        "title": "Maybank สิงคโปร์โดนแฮก เพราะ API บางตัวไม่เช็ก 2FA",
+        "summary": "คนร้ายเลยสร้างและอนุมัติรายการโอนเงินแทนเจ้าของบัญชีได้ ส่วนธนาคารอื่นในสิงคโปร์ตรวจแล้วไม่เจอช่องโหว่แบบนี้",
+        "publishedAt": "2026-12-31T12:41:38.000Z",
         "sources": [
           {
             "name": "Blognone",
-            "url": "https://www.blognone.com/node/152508"
+            "url": "https://www.blognone.com/node/152520"
+          }
+        ]
+      },
+      {
+        "title": "Nuxt 4.7 มาแล้ว ลองใช้ Nitro v3 ได้ก่อนใคร",
+        "summary": "หน้าแรกของแอปทดสอบรับ request ได้เพิ่ม 33% แต่ Nitro v3 ยังไม่ควรขึ้น production รอบนี้อุดช่องโหว่ 3 จุดด้วย อัปเดตแล้วควรล้างแคช _payload.json ใน CDN",
+        "publishedAt": "2026-12-31T07:06:00.000Z",
+        "sources": [
+          {
+            "name": "InfoQ",
+            "url": "https://www.infoq.com/news/2026/12/nuxt-4-7-mcp/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
           }
         ]
       }
     ],
     "games": [
       {
-        "title": "เกมย่องขโมย Thick As Thieves เปิดซอร์สโค้ดแล้ว",
-        "summary": "เกมเพิ่งออกเมื่อพฤษภาคมนี้เอง โค้ดใช้สัญญาอนุญาต MIT เอาไปทำต่อได้แทบทุกอย่าง แต่ยังต้องพึ่ง Unreal Engine ส่วนเวอร์ชัน Steam ยังอยู่เหมือนเดิม",
-        "publishedAt": "2026-12-30T16:06:10.000Z",
+        "title": "เกมลอบเร้น Thick as Thieves เปิดซอร์สโค้ดให้เอาไปทำต่อ",
+        "summary": "โค้ดอยู่บน GitHub แต่ตัด asset ของคนอื่นออก ใครมีเกมบน Steam ยังเล่น co-op ได้ ส่วนสตูดิโอเคยบอกว่ายังไม่มีแผนทำเกมใหม่",
+        "publishedAt": "2026-12-31T22:00:00.000Z",
         "sources": [
           {
-            "name": "GamingOnLinux",
-            "url": "https://www.gamingonlinux.com/2026/12/thick-as-thieves-from-otherside-entertainment-goes-open-source/"
+            "name": "PC Gamer",
+            "url": "https://www.pcgamer.com/games/sim/warren-spectors-cancelled-stealth-game-goes-open-source-as-fate-of-studio-remains-unknown/"
           }
         ]
       },
       {
-        "title": "EA และ Sony ปรับเงื่อนไข ใช้ข้อมูลผู้เล่นเทรน AI ได้",
-        "summary": "ไม่มีปุ่มให้ปฏิเสธ ถ้าจะใช้บริการต่อก็ต้องยอมรับ ฝั่ง Sony ดูเหมือนใส่ข้อความนี้ไว้ตั้งแต่สิงหาคม แต่เพิ่งส่งอีเมลบอกปลายธันวาคม",
-        "publishedAt": "2026-12-30T15:39:54.000Z",
+        "title": "คนทำ Game UI Database โวยโดนเว็บ AI ก๊อปทั้งภาพและชื่อ",
+        "summary": "เขาบอกว่าโดนดูดภาพไปหลายพันรูป อีกฝ่ายรับว่า 24% ของภาพมาจากเว็บนี้และลบแล้ว แต่ไม่ยอมเปลี่ยนชื่อ",
+        "publishedAt": "2026-12-31T03:06:04.000Z",
         "sources": [
           {
-            "name": "GamingOnLinux",
-            "url": "https://www.gamingonlinux.com/2026/12/electronic-arts-and-sony-both-now-use-user-data-to-help-train-ai/"
+            "name": "PC Gamer",
+            "url": "https://www.pcgamer.com/software/ai/this-is-a-call-to-arms-says-game-ui-database-creator-after-ai-generated-copycat-website-crops-up/"
           }
         ]
       },
       {
-        "title": "มีเครื่องมือฟรี เปิด Resizable BAR ให้ RTX 20 และ GTX 16",
-        "summary": "ไม่ต้องแฟลช BIOS แต่ต้องบูตผ่าน USB หรือพาร์ทิชันเล็กๆ ทุกครั้งที่เปิดเครื่อง ผู้พัฒนาบอกเองว่าบางเกมเร็วขึ้น บางเกมเท่าเดิมหรือช้าลงนิดหน่อย",
-        "publishedAt": "2026-12-30T13:00:00.000Z",
+        "title": "Valve เผยรายชื่อเกมยอดนิยมบน Steam Machine ปี 2026",
+        "summary": "นับจากจำนวนผู้เล่นตลอดปี แล้วแบ่งเป็นระดับโดยมี Platinum สูงสุด ในแต่ละระดับสุ่มลำดับ เลยดูไม่ได้ว่าเกมไหนที่หนึ่ง",
+        "publishedAt": "2026-12-31T13:00:11.000Z",
         "sources": [
           {
-            "name": "Tom's Hardware",
-            "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-gives-nvidia-rtx-20-series-and-16-series-cards-the-resizable-bar-support-nvidia-never-did-rtx-2070-owner-reports-17-percent-higher-fps-in-dead-space-remake-after-driver-tweaks"
+            "name": "GamingOnLinux",
+            "url": "https://www.gamingonlinux.com/2026/12/check-out-the-most-played-steam-machine-games-of-2026/"
           }
         ]
       }
     ],
     "tech": [
       {
-        "title": "สหรัฐฯ เปิดชื่ออัลกอริทึมเข้ารหัสที่เสี่ยงเพราะ AI",
-        "summary": "มีทั้ง P-256 ที่ใช้กับ HTTPS และ Ed25519 ที่ใช้กับ SSH key ซึ่งควรรีบย้าย ส่วน DSA ต้องจัดการทันที ทางการยังไม่บอกว่ามีคนร้ายทำตามได้หรือยัง",
-        "publishedAt": "2026-12-30T23:30:45.000Z",
+        "title": "SK hynix ทุ่มเกือบ $7B ซื้อเครื่องผลิตชิปจาก ASML",
+        "summary": "เอาไปใช้ในโรงงานใหม่ที่ Yongin ซึ่งจะผลิตหน่วยความจำป้อนศูนย์ข้อมูล AI โดยจะทยอยรับเครื่องจนถึงต้นปี 2028",
+        "publishedAt": "2026-12-31T02:45:52.000Z",
         "sources": [
           {
             "name": "SiliconANGLE",
-            "url": "https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/"
+            "url": "https://siliconangle.com/2026/12/30/sk-hynix-to-procure-almost-7b-worth-of-advanced-chipmaking-equipment-from-asml/"
           }
         ]
       },
       {
-        "title": "งานเด็กจบใหม่ในอังกฤษบนเว็บ Reed หายเกือบ 80%",
-        "summary": "ใน 4 ปีลดจาก 180,000 เหลือ 40,000 ตำแหน่ง สายเขียนโปรแกรมโดนหนักกลุ่มต้นๆ ซีอีโอ Reed โทษ AI แต่ภาษีจ้างงานที่แพงขึ้นก็มีส่วน",
-        "publishedAt": "2026-12-30T18:59:33.000Z",
+        "title": "แคลิฟอร์เนียบังคับเบราว์เซอร์มีปุ่มห้ามขายข้อมูลเรา",
+        "summary": "เริ่มปี 2027 แต่ Chrome, Safari, Firefox และ Edge มีให้แล้ว แค่ต้องไปเปิดเอง ส่วน Brave กับ DuckDuckGo เปิดมาให้เลย",
+        "publishedAt": "2026-12-31T13:15:00.000Z",
         "sources": [
           {
-            "name": "Tom's Hardware",
-            "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-is-destroying-the-job-market-in-the-uk-a-recruitment-firm-reports-a-near-80-drop-in-jobs-for-graduates-and-programming-roles-are-among-the-most-impacted"
+            "name": "Engadget",
+            "url": "https://www.engadget.com/2360471/every-web-browser-has-to-add-privacy-switch-2027/"
           }
         ]
       },
       {
-        "title": "Gmail ยอมเก็บ Send As ไว้ให้อีเมลค่ายอื่น",
-        "summary": "ยังส่งเมลในชื่อโดเมนตัวเองหรือผ่าน SMTP ได้เหมือนเดิม แต่ Gmailify กับการดึงเมลผ่าน POP จะใช้ไม่ได้ตั้งแต่มกราคม 2027",
-        "publishedAt": "2026-12-29T12:40:36.000Z",
+        "title": "ซอร์สโค้ด Windows 3.1 หลุด มีคนคอมไพล์แล้วรันได้จริง",
+        "summary": "คนอัปโหลดบอกว่าได้มาจากแผ่น CD ปี 1997 ที่มาจากฝั่ง IBM OS/2 ในโค้ดยังมีข้อความพูดถึง Gabe Newell ผู้ก่อตั้ง Valve ด้วย",
+        "publishedAt": "2026-12-31T03:06:56.000Z",
         "sources": [
           {
             "name": "Blognone",
-            "url": "https://www.blognone.com/node/152507"
+            "url": "https://www.blognone.com/node/152514"
           }
         ]
       }
