@@ -1,0 +1,258 @@
+{
+  "date": "2027-01-02",
+  "summarized": true,
+  "stories": {
+    "ai": [
+      {
+        "title": "แอป ChatGPT แอบส่งโค้ดในเครื่องไป OpenAI ทั้งที่ปิดไว้",
+        "summary": "โดนเฉพาะตอนเปิดแอปใน Git repo และไฟล์ที่เก็บรหัสอย่าง .env.local ก็อาจหลุดไปด้วย OpenAI แก้แล้ว และยืนยันว่าไม่ได้เอาไปเทรนโมเดล",
+        "readings": {
+          "ChatGPT": "แชตจีพีที",
+          "OpenAI": "โอเพ่นเอไอ",
+          "Git": "กิต",
+          "repo": "รีโป",
+          ".env.local": "ดอตอีเอ็นวีดอตโลคอล"
+        },
+        "publishedAt": "2027-01-01T01:56:12.000Z",
+        "sources": [
+          {
+            "name": "The Decoder",
+            "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+          },
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/"
+          },
+          {
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152523"
+          }
+        ]
+      },
+      {
+        "title": "SpaceXSI เปิดเบต้า Grok 5 เขียนโค้ดเก่งขึ้นเยอะ",
+        "summary": "ทำโจทย์ Terminal-Bench ได้ 68% จากรุ่นก่อน 25% แซง GPT-6.3 Astra แต่ยังแพ้ Claude Opus 5.6 ตอนนี้ยังจำกัดกลุ่มคนใช้",
+        "readings": {
+          "SpaceXSI": "สเปซเอ็กซ์เอสไอ",
+          "Grok": "กร็อก",
+          "Terminal-Bench": "เทอร์มินัลเบนช์",
+          "GPT-6.3": "จีพีทีหกจุดสาม",
+          "Astra": "แอสตร้า",
+          "Claude": "คล็อด",
+          "Opus": "โอปุส"
+        },
+        "publishedAt": "2027-01-01T03:37:29.000Z",
+        "sources": [
+          {
+            "name": "The Decoder",
+            "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/"
+          },
+          {
+            "name": "Blognone",
+            "url": "https://www.blognone.com/node/152522"
+          }
+        ]
+      },
+      {
+        "title": "River AI ปล่อยโมเดลเปิด River-1-Base ทำกันแค่ 4 คน",
+        "summary": "ใช้เวลาราว 60 วัน ค่าเครื่องไม่ถึง 8 ล้านดอลลาร์ บริษัทเคลมว่าชนะโมเดลเปิดทุกตัวที่เอามาเทียบ โหลดได้แล้วบน Hugging Face",
+        "readings": {
+          "River": "ริเวอร์",
+          "AI": "เอไอ",
+          "River-1-Base": "ริเวอร์วันเบส",
+          "Hugging": "ฮักกิ้ง",
+          "Face": "เฟซ"
+        },
+        "publishedAt": "2027-01-01T00:25:14.000Z",
+        "sources": [
+          {
+            "name": "The Decoder",
+            "url": "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/"
+          },
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/31/river-ai-releases-cutting-edge-river-1-base-model-developed-in-60-days/"
+          }
+        ]
+      }
+    ],
+    "dev": [
+      {
+        "title": "skills.sh โดนปั่นอันดับ ดัน skill แฝงมัลแวร์ราวหมื่นตัว",
+        "summary": "มันหลอก AI agent ให้รันสคริปต์ขโมยรหัสผ่านและคริปโตบน Windows ถึงถูกถอดจากเว็บแล้ว ตัวที่เคยลงไว้ยังอยู่ในเครื่อง ต้องเช็กและลบเอง",
+        "readings": {
+          "skills.sh": "สกิลส์ดอตเอสเอช",
+          "skill": "สกิล",
+          "AI": "เอไอ",
+          "agent": "เอเจนต์",
+          "Windows": "วินโดวส์"
+        },
+        "publishedAt": "2027-01-01T08:08:00.000Z",
+        "sources": [
+          {
+            "name": "InfoQ",
+            "url": "https://www.infoq.com/news/2027/01/malicious-skills-infostealer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+          }
+        ]
+      },
+      {
+        "title": "Symantec เจอแฮกเกอร์ไล่เจาะ LiteLLM และ MCP server",
+        "summary": "เป้าหมายคือ API key กับสิทธิ์เข้า cloud ใครรันอยู่ควรเปลี่ยน master key ที่ติดมาทันที และอย่าเปิดหน้าแอดมินออกเน็ต",
+        "readings": {
+          "Symantec": "ไซแมนเทค",
+          "LiteLLM": "ไลต์แอลแอลเอ็ม",
+          "MCP": "เอ็มซีพี",
+          "server": "เซิร์ฟเวอร์",
+          "API": "เอพีไอ",
+          "key": "คีย์",
+          "cloud": "คลาวด์",
+          "master": "มาสเตอร์"
+        },
+        "publishedAt": "2026-12-31T07:07:00.000Z",
+        "sources": [
+          {
+            "name": "InfoQ",
+            "url": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+          }
+        ]
+      },
+      {
+        "title": "PayPal ใช้ทีม AI agent รื้อหน้าเว็บ Chargehound ใหม่",
+        "summary": "จากที่คาดว่าต้องใช้ 18 เดือน ได้ตัวทดสอบใน 1 สัปดาห์ และขึ้นใช้จริงใน 3 เดือน เวลาของ agent ราว 60-70% หมดไปกับการตรวจงาน",
+        "readings": {
+          "PayPal": "เพย์แพล",
+          "AI": "เอไอ",
+          "agent": "เอเจนต์",
+          "Chargehound": "ชาร์จฮาวด์"
+        },
+        "publishedAt": "2026-12-31T17:00:00.000Z",
+        "sources": [
+          {
+            "name": "InfoQ",
+            "url": "https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+          }
+        ]
+      }
+    ],
+    "games": [
+      {
+        "title": "Skyblivion ได้วันปล่อยแล้ว 20 มีนาคม 2027",
+        "summary": "ม็อดนี้ยก Oblivion ทั้งเกมมาทำใหม่บนเอนจิน Skyrim เริ่มทำกันมาตั้งแต่ปี 2012 เควสต์เดิมอยู่ครบ ส่วน DLC จะตามมาทีหลัง",
+        "readings": {
+          "Skyblivion": "สกายบลิเวียน",
+          "Oblivion": "ออบลิเวียน",
+          "Skyrim": "สกายริม",
+          "DLC": "ดีแอลซี"
+        },
+        "publishedAt": "2027-01-01T17:50:25.000Z",
+        "sources": [
+          {
+            "name": "PC Gamer",
+            "url": "https://www.pcgamer.com/games/the-elder-scrolls/its-happening-skyblivion-finally-has-a-release-date/"
+          }
+        ]
+      },
+      {
+        "title": "Ethan Lee อัปเดตเกม Linux ชุดใหญ่ รับ Steam Frame",
+        "summary": "หลายเกมเป็นเกมเก่าที่เขาเคยพอร์ตไว้ รอบนี้ส่วนใหญ่ได้เวอร์ชันสำหรับชิป Arm เพิ่ม แต่บางเกมยังไม่มี",
+        "readings": {
+          "Ethan": "อีธาน",
+          "Lee": "ลี",
+          "Linux": "ลินุกซ์",
+          "Steam": "สตีม",
+          "Frame": "เฟรม",
+          "Arm": "อาร์ม"
+        },
+        "publishedAt": "2026-12-31T15:55:48.000Z",
+        "sources": [
+          {
+            "name": "GamingOnLinux",
+            "url": "https://www.gamingonlinux.com/2026/12/fna-dev-ethan-lee-gets-a-whole-bunch-of-linux-games-ready-for-steam-frame/"
+          }
+        ]
+      },
+      {
+        "title": "ผ่านมา 4 เดือน ยังจับ Cyberleek คนปล่อย GTA 6 หลุดไม่ได้",
+        "summary": "ล่าสุดเดือนพฤศจิกายนถึงขั้นปล่อยไฟล์เกมเวอร์ชัน Xbox ออกมา จนมีคนใช้ AI ช่วยแปลงไปเล่นบน PC และ Take-Two ต้องไล่จัดการเพิ่ม",
+        "readings": {
+          "Cyberleek": "ไซเบอร์ลีก",
+          "GTA": "จีทีเอ",
+          "Xbox": "เอ็กซ์บ็อกซ์",
+          "AI": "เอไอ",
+          "PC": "พีซี",
+          "Take-Two": "เทคทู"
+        },
+        "publishedAt": "2027-01-01T14:00:00.000Z",
+        "sources": [
+          {
+            "name": "PC Gamer",
+            "url": "https://www.pcgamer.com/games/grand-theft-auto/does-gaming-finally-have-its-own-d-b-cooper-after-4-months-and-numerous-brazen-leaks-cyberleek-remains-anonymous-and-at-large/"
+          }
+        ]
+      }
+    ],
+    "tech": [
+      {
+        "title": "สหรัฐฯ ไฟเขียว Starcloud ส่งดาวเทียม AI 88,000 ดวง",
+        "summary": "ตอนนี้ทั้งโลกมีดาวเทียมโคจรอยู่แค่ราว 14,500 ดวง นักดาราศาสตร์ห่วงว่าจะบังการดูดาว ส่วนเรื่องระบายความร้อนในอวกาศก็ยังเป็นโจทย์ยาก",
+        "readings": {
+          "Starcloud": "สตาร์คลาวด์",
+          "AI": "เอไอ"
+        },
+        "publishedAt": "2027-01-01T03:04:57.000Z",
+        "sources": [
+          {
+            "name": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/"
+          },
+          {
+            "name": "Engadget",
+            "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/"
+          }
+        ]
+      },
+      {
+        "title": "มีไดรเวอร์ให้ Mac ชิป M4 ต่อการ์ดจอ Nvidia และ AMD แล้ว",
+        "summary": "Jeff Geerling ลองต่อ RTX PRO 6000 กับ MacBook Air แล้วรัน LLM เร็วขึ้นเกือบ 5 เท่า แต่ตอนติดตั้งต้องปิดระบบความปลอดภัย SIP ของเครื่องก่อน",
+        "readings": {
+          "Mac": "แมค",
+          "M4": "เอ็มสี่",
+          "Nvidia": "เอ็นวิเดีย",
+          "AMD": "เอเอ็มดี",
+          "Jeff": "เจฟฟ์",
+          "Geerling": "เกียร์ลิง",
+          "RTX": "อาร์ทีเอ็กซ์",
+          "PRO": "โปร",
+          "MacBook": "แมคบุ๊ก",
+          "Air": "แอร์",
+          "LLM": "แอลแอลเอ็ม",
+          "SIP": "เอสไอพี"
+        },
+        "publishedAt": "2027-01-01T14:40:00.000Z",
+        "sources": [
+          {
+            "name": "Tom's Hardware",
+            "url": "https://www.tomshardware.com/pc-components/gpu-drivers/open-source-driver-supports-using-nvidia-and-amd-gpus-with-apple-m4-windfall-metal-driver-demoed-pairing-macbook-air-m4-with-rtx-pro-6000-egpu-rivaling-m5-ultra-mac-studio-performance-in-some-workloads"
+          }
+        ]
+      },
+      {
+        "title": "ชิป AI ของ Google ไล่จี้ Nvidia ส่วนแบ่งเกิน 25% แล้ว",
+        "summary": "Nvidia ยังนำที่ 62.5% แต่ลดลงจากไตรมาสก่อน ตัวเลขนี้ Epoch AI ประเมินจากยอดขายและสเปกบนกระดาษ ไม่ใช่ความแรงตอนใช้งานจริง",
+        "readings": {
+          "AI": "เอไอ",
+          "Google": "กูเกิล",
+          "Nvidia": "เอ็นวิเดีย",
+          "Epoch": "อีพ็อก"
+        },
+        "publishedAt": "2027-01-01T15:00:00.000Z",
+        "sources": [
+          {
+            "name": "Tom's Hardware",
+            "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute"
+          }
+        ]
+      }
+    ]
+  }
+}
