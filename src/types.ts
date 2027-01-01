@@ -13,6 +13,8 @@ export interface Story {
   title: string;
   /** null เมื่อยังไม่ได้สรุปด้วย AI */
   summary: string | null;
+  /** คำอ่านไทยของคำอังกฤษในข่าวนี้ ข่าวเก่าไม่มี */
+  readings?: Record<string, string>;
   publishedAt: string;
   sources: { name: string; url: string }[];
 }
