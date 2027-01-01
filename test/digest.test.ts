@@ -76,9 +76,12 @@ const fakeAsk = (...replies: unknown[]): Ask => async (_system, _input, schema) 
 
 test("คัด เทียบ เขียน และหยุดเมื่อคำตอบใช้ไม่ได้", async () => {
   const selection = { stories: [candidate(["decoder-1", "engadget-1"])] };
-  const writing = { stories: [{ id: "ai-1", title: "ไทย", summary: "สรุป" }] };
+  const writing = { stories: [{ id: "ai-1", title: "ไทย", summary: "สรุป Vercel", readings: [
+    { word: "Vercel", reading: "เวอร์เซล" }, { word: "Zed", reading: "เซด" }, { word: "สรุป", reading: "สะหรุบ" },
+  ] }] };
   const [story] = (await edit(articles, fakeAsk(selection, writing))).ai;
   assert.equal(story?.title, "ไทย");
+  assert.deepEqual(story?.readings, { Vercel: "เวอร์เซล" });
   assert.deepEqual(story?.sources.map((s) => s.name), ["The Decoder", "Engadget"]);
   await assert.rejects(edit(articles, fakeAsk(selection, { stories: [] })), /ai-1/);
   await assert.rejects(edit(articles, fakeAsk({ stories: [] })), /เกณฑ์/);
@@ -101,6 +104,12 @@ test("แปลงตัวย่อเป็นคำอ่าน", () => {
   assert.equal(toSpeech("AI เจาะ RSA และ SHA-256 บน PS3", { Claude: "คล็อด" }), "เอไอ เจาะ อาร์เอสเอ และ เอสเอชเอ 256 บน พีเอส 3");
   assert.equal(toSpeech("OpenAI โต 10% ใน ธ.ค.", { OpenAI: "โอเพนเอไอ" }), "โอเพนเอไอ โต 10 เปอร์เซ็นต์ ใน ธันวาคม");
   assert.equal(toSpeech("แอปMacบน iPhone 9 และ Machine", { Mac: "แมค", iPhone: "ไอโฟน" }), "แอปแมคบน ไอโฟน 9 และ Machine");
+});
+
+test("ใช้คำอ่านที่มากับข่าว แต่คลังคำอ่านมาก่อน และไม่สนตัวพิมพ์", () => {
+  const readings = { Vercel: "เวอร์เซล", claude: "คลาวด์" };
+  assert.equal(toSpeech("vercel กับ Claude และ CLAUDE", { Claude: "คล็อด" }, readings), "เวอร์เซล กับ คล็อด และ คล็อด");
+  assert.equal(toSpeech("v3 v3.5 v30", { v3: "วีสาม" }), "วีสาม v3.5 v30");
 });
 
 test("ลิงก์ข่าวย้อนหลังไปถูกหน้า", () => {

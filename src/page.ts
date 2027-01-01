@@ -1,5 +1,5 @@
 import { TOPICS } from "./config.ts";
-import { toSpeech } from "./speech.ts";
+import { toSpeech, WORDS } from "./speech.ts";
 import type { Digest, Story } from "./types.ts";
 
 /** สีประจำวันแบบไทย เริ่มจากวันอาทิตย์ */
@@ -13,10 +13,11 @@ const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
 
 function renderPost(story: Story, topic: string): string {
   const links = story.sources.map((source) => `<a href="${escapeHtml(source.url)}">${escapeHtml(source.name)}</a>`).join(", ");
+  const speech = (text: string) => escapeHtml(toSpeech(text, WORDS, story.readings));
   return `<article>
 <p class="topic">${topic}</p>
-<h2${story.summary === null ? ' lang="en"' : ` data-speech="${escapeHtml(toSpeech(story.title))}"`}>${escapeHtml(story.title)}</h2>
-${story.summary === null ? "" : `<p class="summary" data-speech="${escapeHtml(toSpeech(story.summary))}">${escapeHtml(story.summary)}</p>\n`}<p class="source">อ่านต่อที่ ${links}</p>
+<h2${story.summary === null ? ' lang="en"' : ` data-speech="${speech(story.title)}"`}>${escapeHtml(story.title)}</h2>
+${story.summary === null ? "" : `<p class="summary" data-speech="${speech(story.summary)}">${escapeHtml(story.summary)}</p>\n`}<p class="source">อ่านต่อที่ ${links}</p>
 </article>`;
 }
 
@@ -69,6 +70,11 @@ if ("speechSynthesis" in window && posts.length) {
     post.querySelector(".topic").append(here, report);
     return here;
   });
+  // เสียงแบบ Natural เช่นใน Edge ฟังเป็นธรรมชาติกว่าเสียงเดิมของ Windows
+  const thaiVoice = () => {
+    const thai = speechSynthesis.getVoices().filter(({ lang }) => /^th\\b/i.test(lang.replace("_", "-")));
+    return thai.find(({ name }) => /natural/i.test(name)) ?? thai[0];
+  };
   let current = load(), session = 0, utterance = null, lock = null;
   const show = (playing) => {
     button.textContent = playing ? "หยุดฟัง" : current ? "ฟังต่อ" : "ฟังข่าว";
@@ -114,6 +120,8 @@ if ("speechSynthesis" in window && posts.length) {
       }
       utterance = new SpeechSynthesisUtterance(part.dataset.speech ?? part.textContent);
       utterance.lang = part.lang || "th-TH";
+      const voice = part.lang ? undefined : thaiVoice();
+      if (voice) utterance.voice = voice;
       utterance.onend = next;
       utterance.onerror = () => id === session && stop("อ่านออกเสียงไม่ได้ ลองเช็กว่าเครื่องมีเสียงภาษาไทยหรือยัง");
       speechSynthesis.speak(utterance);
@@ -151,6 +159,7 @@ if ("speechSynthesis" in window && posts.length) {
   });
   document.querySelector("#welcome-read").addEventListener("click", () => welcome.close());
   addEventListener("hashchange", greet);
+  speechSynthesis.getVoices(); // บางเบราว์เซอร์เริ่มโหลดรายชื่อเสียงเมื่อถูกเรียกครั้งแรก
   show(false);
   button.hidden = false;
   greet();
